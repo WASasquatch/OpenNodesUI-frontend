@@ -1,0 +1,3 @@
+import { computed } from 'vue'
+
+export const useWorkspaceUI = (..._aRest: any[]) => ({ permissions: computed<any>(() => ({ canViewOtherMembers: false as any, canViewPendingInvites: false as any })), uiConfig: computed<any>(() => ({ showMembersList: false as any, showPendingTab: false as any, showSearch: false as any, showRoleColumn: false as any, showCreditsColumn: false as any, membersGridCols: '' as any, pendingGridCols: '' as any, headerGridCols: '' as any, workspaceMenuAction: null as any, workspaceMenuDisabledTooltip: null as any })), workspaceType: computed<"team" | "personal">(() => "team"), workspaceRole: computed<"owner" | "member">(() => "owner"), isInPersonalWorkspace: computed<boolean>(() => false), isWorkspaceMenuInHeader: computed<boolean>(() => false) })

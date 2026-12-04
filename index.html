@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/assets/opennodes/favicon.svg" />
+    <link rel="alternate icon" type="image/x-icon" href="/assets/opennodes/favicon.ico" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <link rel="stylesheet" type="text/css" href="materialdesignicons.min.css" />
+
+    <!-- Fullscreen mode on mobile browsers -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <!-- Status bar style (eg. black or transparent) -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <style>
+      :root {
+        --bg-color: #171718;
+        --fg-color: #ffffff;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        /* Disable trackpad two-finger horizontal swipe back/forward navigation
+           and other overscroll gestures. ComfyUI is a full-screen editor; the
+           browser's overscroll behaviors only ever leave or break the workflow. */
+        overscroll-behavior: none;
+      }
+      body {
+        display: grid;
+        background-color: var(--bg-color);
+        background-image: var(--bg-img);
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+    <style>
+      /* Pre-Vue splash loader — inlined to avoid SPA fallback serving
+         index.html instead of CSS on cloud/ephemeral environments */
+      #splash-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        contain: strict;
+      }
+      #splash-loader svg {
+        width: min(200px, 50vw);
+        height: auto;
+        transform: translateZ(0);
+      }
+      #splash-loader .wave-group {
+        animation: splash-rise 4s ease-in-out infinite alternate;
+        will-change: transform;
+        transform: translateZ(0);
+      }
+      #splash-loader .wave-path {
+        animation: splash-wave 1.2s linear infinite;
+        will-change: transform;
+        transform: translateZ(0);
+      }
+      @keyframes splash-rise {
+        from {
+          transform: translateY(280px);
+        }
+        to {
+          transform: translateY(-80px);
+        }
+      }
+      @keyframes splash-wave {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-880px);
+        }
+      }
+      /* Reduced motion: skip the rise/wave animation but still render the
+         final, fully-filled logo frame (the end state of splash-rise). */
+      @media (prefers-reduced-motion: reduce) {
+        #splash-loader .wave-group,
+        #splash-loader .wave-path {
+          animation: none;
+          will-change: auto;
+        }
+        #splash-loader .wave-group {
+          transform: translateY(-80px);
+        }
+      }
+    </style>
+    <link rel="manifest" href="manifest.json" crossorigin="use-credentials" />
+    <style>
+      #splash-loader::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: min(520px, 120vw);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          currentColor 0%,
+          transparent 64%
+        );
+        opacity: 0.06;
+        will-change: opacity, transform;
+        animation: opennodes-pulse 2.6s ease-in-out infinite;
+      }
+      #splash-loader svg {
+        position: relative;
+        will-change: filter, opacity, transform;
+        animation: opennodes-focus var(--opennodes-splash-ms, 8000ms)
+          cubic-bezier(0.25, 0.6, 0.35, 1) both;
+      }
+      #splash-loader.is-done {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.32s ease 0.28s;
+      }
+      #splash-loader.is-done svg {
+        animation: none;
+        filter: blur(0);
+        opacity: 1;
+        transform: scale(1);
+        transition:
+          filter 0.28s ease,
+          opacity 0.28s ease,
+          transform 0.28s ease;
+      }
+      #splash-loader.is-done::before {
+        animation: none;
+        opacity: 0;
+        transition: opacity 0.28s ease;
+      }
+      @keyframes opennodes-focus {
+        from {
+          filter: blur(18px);
+          opacity: 0.2;
+          transform: scale(0.93);
+        }
+        to {
+          filter: blur(1.5px);
+          opacity: 0.9;
+          transform: scale(1);
+        }
+      }
+      @keyframes opennodes-pulse {
+        0%,
+        100% {
+          opacity: 0.04;
+          transform: scale(0.8);
+        }
+        50% {
+          opacity: 0.15;
+          transform: scale(1.08);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #splash-loader svg,
+        #splash-loader::before {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="litegraph grid">
+    <div id="splash-loader" role="status" aria-label="Loading OpenNodes UI">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1430 616" fill="currentColor">
+        <path d="M205 0H706V616H205A205 205 0 0 1 0 411V205A205 205 0 0 1 205 0ZM234 136H558A88 88 0 0 1 646 224V392A88 88 0 0 1 558 480H234A88 88 0 0 1 146 392V224A88 88 0 0 1 234 136Z" fill-rule="evenodd" opacity="0.82"/>
+        <path d="M646 0H868L1258 390V0H1430V616H1242L832 206V616H646Z"/>
+      </svg>
+    </div>
+    <script>
+      window.__OPENNODES__ = { product: 'OpenNodes UI' }
+      ;(function () {
+        var bg, fg
+        try {
+          bg = localStorage.getItem('comfy-splash-bg')
+          fg = localStorage.getItem('comfy-splash-fg')
+        } catch (_) {}
+        if (!bg || !fg) {
+          bg = '#171718'
+          fg = '#ffffff'
+        }
+        document.documentElement.style.setProperty('--bg-color', bg)
+        document.documentElement.style.setProperty('--fg-color', fg)
+        var el = document.getElementById('splash-loader')
+        if (el) {
+          el.style.background = bg
+          el.style.color = fg
+          var started = performance.now()
+          try {
+            var last = Number(localStorage.getItem('opennodes-splash-ms'))
+            if (last >= 1500 && last <= 60000)
+              el.style.setProperty('--opennodes-splash-ms', last + 'ms')
+          } catch (_) {}
+          el.remove = function () {
+            if (el.classList.contains('is-done')) return
+            try {
+              localStorage.setItem(
+                'opennodes-splash-ms',
+                String(Math.round(performance.now() - started))
+              )
+            } catch (_) {}
+            el.classList.add('is-done')
+            setTimeout(function () {
+              Element.prototype.remove.call(el)
+            }, 640)
+          }
+        }
+      })()
+    </script>
+    <div id="vue-app" class="vue-app"></div>
+    <script type="module" src="src/bootstrap.ts"></script>
+  </body>
+</html>

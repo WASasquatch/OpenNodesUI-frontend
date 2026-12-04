@@ -1,0 +1,14 @@
+diff --git a/.gitignore b/.gitignore
+index 48baa081e6..8ba6595a12 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -131,3 +131,9 @@ browser_tests/fixtures/data/agent/conversations/recordings/
+ .github/pr-images/
+ 
+ __pycache__/
++.claude/
++.agents/
++.amp/
++.cursor/
++.vscode/
++.mcp.json

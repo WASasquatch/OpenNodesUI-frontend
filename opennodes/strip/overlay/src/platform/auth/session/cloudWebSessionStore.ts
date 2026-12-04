@@ -1,0 +1,4 @@
+import { ref } from 'vue'
+import { defineStore } from 'pinia'
+
+export const useCloudWebSessionStore = defineStore('cloudWebSession', () => ({ state: ref<any>({ phase: 'idle' }), reconnecting: ref<boolean>(false), signedInUser: ref<any>(undefined), start: (..._aRest: any[]): any => false, isActive: (..._aRest: any[]): any => false, sessionEnd: (..._aRest: any[]): any => undefined, whenReady: async (..._aRest: any[]): Promise<any> => undefined, whenSessionCreated: async (..._aRest: any[]): Promise<any> => undefined, whenDecided: async (..._aRest: any[]): Promise<any> => "signed_in", onSignedOutElsewhere: (_a0?: (...a: any[]) => any, ..._aRest: any[]) => ({ off: (..._aRest: any[]): any => undefined }), signedInInteractively: (_a0?: any, ..._aRest: any[]): any => undefined, signOut: async (..._aRest: any[]): Promise<any> => undefined, revokeAllSessions: async (..._aRest: any[]): Promise<any> => ({ status: "ok" as any }) }))

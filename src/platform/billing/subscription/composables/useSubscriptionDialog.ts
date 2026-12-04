@@ -1,0 +1,1 @@
+export const useSubscriptionDialog = (..._aRest: any[]) => ({ show: async (_a0?: any, ..._aRest: any[]): Promise<any> => false, showPricingTable: async (_a0?: any, ..._aRest: any[]): Promise<any> => false, hide: (..._aRest: any[]): any => undefined, resumePendingPricingFlow: async (..._aRest: any[]): Promise<any> => undefined })

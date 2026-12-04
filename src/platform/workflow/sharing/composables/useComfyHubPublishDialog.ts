@@ -1,0 +1,1 @@
+export const useComfyHubPublishDialog = (..._aRest: any[]) => ({ show: (..._aRest: any[]): any => undefined, hide: (..._aRest: any[]): any => undefined, showPublishDialog: async (..._aRest: any[]): Promise<any> => undefined })

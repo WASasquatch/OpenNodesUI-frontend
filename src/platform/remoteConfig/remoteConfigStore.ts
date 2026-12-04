@@ -1,0 +1,5 @@
+import { ref } from 'vue'
+import { defineStore } from 'pinia'
+
+export const configValueOrDefault = (_a0?: any, _a1?: any, _a2?: any, ..._aRest: any[]): any => undefined
+export const useRemoteConfigStore = defineStore('remoteConfig', () => ({ config: ref<any>({}), loadState: ref<"error" | "unloaded" | "anonymous" | "authenticated">('unloaded'), authenticatedLoadState: ref<"error" | "unloaded" | "authenticated" | "loading">('unloaded'), isAuthenticatedConfigLoaded: ref<boolean>(false), errorStatus: ref<null | number>(null), failure: ref<any>(null), agentGrant: ref<undefined | false | true>(undefined), agentGrantValidUntil: ref<undefined | number>(undefined), cachedBillingControlEnabled: ref<undefined | false | true>(undefined), cachedV1PaymentRecovery: ref<undefined | false | true>(undefined), beginAuthenticatedLoad: (..._aRest: any[]): any => undefined, abandonAuthenticatedLoad: (_a0?: any, ..._aRest: any[]): any => undefined, acceptConfig: (_a0?: any, _a1?: any, ..._aRest: any[]): any => undefined, failLoad: (_a0?: any, _a1?: any, ..._aRest: any[]): any => undefined, invalidate: (..._aRest: any[]): any => undefined }))

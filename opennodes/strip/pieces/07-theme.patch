@@ -1,0 +1,30 @@
+diff --git a/packages/theme-core/src/builtInThemePresets.ts b/packages/theme-core/src/builtInThemePresets.ts
+index 099bf1ca77..3386ee4267 100644
+--- a/packages/theme-core/src/builtInThemePresets.ts
++++ b/packages/theme-core/src/builtInThemePresets.ts
+@@ -6,11 +6,15 @@ import github from './presets/github.json' with { type: 'json' }
+ import light from './presets/light.json' with { type: 'json' }
+ import morningClass from './presets/morning-class.json' with { type: 'json' }
+ import nord from './presets/nord.json' with { type: 'json' }
++import opennodesDark from './presets/opennodes-dark.json' with { type: 'json' }
++import opennodesLight from './presets/opennodes-light.json' with { type: 'json' }
+ import solarized from './presets/solarized.json' with { type: 'json' }
+ import type { CompletedThemePreset, ThemePresets } from './themePresetSchema'
+ import { themePresetSchema } from './themePresetSchema'
+ 
+ export const BUILT_IN_THEME_PRESETS: ThemePresets = {
++  'opennodes-dark': opennodesDark,
++  'opennodes-light': opennodesLight,
+   dark,
+   light,
+   classic,
+@@ -22,6 +26,6 @@ export const BUILT_IN_THEME_PRESETS: ThemePresets = {
+   [morningClass.id]: themePresetSchema.parse(morningClass)
+ }
+ 
+-export const DEFAULT_THEME_PRESET: CompletedThemePreset = dark
+-export const DEFAULT_DARK_THEME_PRESET: CompletedThemePreset = dark
+-export const DEFAULT_LIGHT_THEME_PRESET: CompletedThemePreset = light
++export const DEFAULT_THEME_PRESET: CompletedThemePreset = opennodesDark
++export const DEFAULT_DARK_THEME_PRESET: CompletedThemePreset = opennodesDark
++export const DEFAULT_LIGHT_THEME_PRESET: CompletedThemePreset = opennodesLight

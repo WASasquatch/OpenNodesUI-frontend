@@ -1,0 +1,126 @@
+diff --git a/src/composables/useCoreCommands.ts b/src/composables/useCoreCommands.ts
+index b89b0899ae..82197d576e 100644
+--- a/src/composables/useCoreCommands.ts
++++ b/src/composables/useCoreCommands.ts
+@@ -680,7 +680,7 @@ export function useCoreCommands(): ComfyCommand[] {
+           is_external: true,
+           source: 'menu'
+         })
+-        window.open(staticUrls.githubIssues, '_blank')
++        window.open(staticUrls.github, '_blank')
+       }
+     },
+     {
+@@ -811,21 +811,6 @@ export function useCoreCommands(): ComfyCommand[] {
+         }
+       }
+     },
+-    {
+-      id: 'Comfy.Help.OpenComfyUIForum',
+-      icon: 'icon-[lucide--messages-square]',
+-      label: 'Open ComfyUI Forum',
+-      menubarLabel: 'ComfyUI Forum',
+-      versionAdded: '1.8.2',
+-      function: () => {
+-        telemetry?.trackHelpResourceClicked({
+-          resource_type: 'help_feedback',
+-          is_external: true,
+-          source: 'menu'
+-        })
+-        window.open(staticUrls.forum, '_blank')
+-      }
+-    },
+     {
+       id: 'Comfy.Canvas.CopySelected',
+       icon: 'icon-[lucide--copy]',
+diff --git a/src/composables/useExternalLink.ts b/src/composables/useExternalLink.ts
+index b09285ec94..cc23fc7e3d 100644
+--- a/src/composables/useExternalLink.ts
++++ b/src/composables/useExternalLink.ts
+@@ -48,12 +48,12 @@ export function useExternalLink() {
+   }
+ 
+   const staticUrls = {
+-    discord: 'https://discord.com/invite/comfyorg',
+-    github: 'https://github.com/Comfy-Org/ComfyUI',
+-    githubIssues: 'https://github.com/Comfy-Org/ComfyUI/issues',
+-    githubFrontend: 'https://github.com/Comfy-Org/ComfyUI_frontend',
++    discord: 'https://discord.gg/y7FRDaNNun',
++    github: 'https://github.com/WASasquatch/OpenNodesUI',
++    githubIssues: 'https://github.com/WASasquatch/OpenNodesUI/issues',
++    githubFrontend: 'https://github.com/WASasquatch/OpenNodesUI',
+     githubElectron: 'https://github.com/Comfy-Org/electron',
+-    forum: 'https://forum.comfy.org/',
++    forum: 'https://github.com/WASasquatch/OpenNodesUI/discussions',
+     status: 'https://status.comfy.org/'
+   }
+ 
+diff --git a/src/constants/coreMenuCommands.ts b/src/constants/coreMenuCommands.ts
+index da94b219ee..90e10822d1 100644
+--- a/src/constants/coreMenuCommands.ts
++++ b/src/constants/coreMenuCommands.ts
+@@ -43,9 +43,8 @@ export const CORE_MENU_COMMANDS = [
+     [
+       'Comfy.Help.OpenComfyUIIssues',
+       'Comfy.Help.OpenComfyUIDocs',
+-      'Comfy.Help.OpenComfyOrgDiscord',
+-      'Comfy.Help.OpenComfyUIForum'
++      'Comfy.Help.OpenComfyOrgDiscord'
+     ]
+   ],
+-  [['Help'], ['Comfy.Help.AboutComfyUI', 'Comfy.ContactSupport']]
++  [['Help'], ['Comfy.Help.AboutComfyUI']]
+ ]
+diff --git a/src/platform/support/config.ts b/src/platform/support/config.ts
+index 62d4da90c1..cf40db4ad2 100644
+--- a/src/platform/support/config.ts
++++ b/src/platform/support/config.ts
+@@ -12,10 +12,9 @@ function getDistribution(): 'ccloud' | 'oss-nightly' | 'oss' {
+ }
+ 
+ const SUPPORT_FORM_URLS = {
+-  billing:
+-    'https://comfysupport.portal.usepylon.com/forms/billing-refund-issue',
+-  bug: 'https://comfysupport.portal.usepylon.com/forms/report-a-bug',
+-  question: 'https://comfysupport.portal.usepylon.com/forms/question'
++  billing: 'https://github.com/WASasquatch/OpenNodesUI/issues',
++  bug: 'https://github.com/WASasquatch/OpenNodesUI/issues/new',
++  question: 'https://discord.gg/y7FRDaNNun'
+ } as const
+ 
+ export type SupportForm = keyof typeof SUPPORT_FORM_URLS
+diff --git a/src/stores/aboutPanelStore.ts b/src/stores/aboutPanelStore.ts
+index d890214e52..659877bbb3 100644
+--- a/src/stores/aboutPanelStore.ts
++++ b/src/stores/aboutPanelStore.ts
+@@ -2,7 +2,6 @@ import { defineStore } from 'pinia'
+ import { computed } from 'vue'
+ 
+ import { useExternalLink } from '@/composables/useExternalLink'
+-import { productLink } from '@/platform/links/productLink'
+ import { isCloud, isDesktop } from '@/platform/distribution/types'
+ import type { AboutPageBadge } from '@/types/comfy'
+ import { electronAPI } from '@/utils/envUtil'
+@@ -39,9 +38,7 @@ export const useAboutPanelStore = defineStore('aboutPanel', () => {
+           ? 'v' + electronAPI().getComfyUIVersion()
+           : formatCommitHash(coreVersion.value)
+       }`,
+-      url: isCloud
+-        ? productLink('https://comfy.org/', 'about_panel')
+-        : staticUrls.github,
++      url: staticUrls.github,
+       icon: isCloud ? 'icon-[lucide--cloud]' : 'icon-[lucide--github]'
+     },
+     {
+@@ -65,11 +62,6 @@ export const useAboutPanelStore = defineStore('aboutPanel', () => {
+       label: 'Discord',
+       url: staticUrls.discord,
+       icon: 'pi pi-discord'
+-    },
+-    {
+-      label: 'ComfyOrg',
+-      url: productLink('https://comfy.org/', 'about_panel'),
+-      icon: 'icon-[lucide--globe]'
+     }
+   ])
+ 

@@ -1,0 +1,214 @@
+diff --git a/src/components/helpcenter/HelpCenterMenuContent.vue b/src/components/helpcenter/HelpCenterMenuContent.vue
+index 80b0906d3f..e13ea0f3e6 100644
+--- a/src/components/helpcenter/HelpCenterMenuContent.vue
++++ b/src/components/helpcenter/HelpCenterMenuContent.vue
+@@ -159,7 +159,6 @@
+ <script setup lang="ts">
+ import { cn } from '@comfyorg/tailwind-utils'
+ import ContentDivider from '@comfyorg/design-system/common/ContentDivider'
+-import { useToast } from '@/components/ui/toast/toastStore'
+ import { injectConfigProviderContext } from 'reka-ui'
+ import {
+   computed,
+@@ -175,23 +174,18 @@ import { useI18n } from 'vue-i18n'
+ 
+ import PuzzleIcon from '@comfyorg/design-system/icon/PuzzleIcon'
+ import { useExternalLink } from '@/composables/useExternalLink'
+-import { isCloud, isDesktop, isNightly } from '@/platform/distribution/types'
++import { isCloud, isDesktop } from '@/platform/distribution/types'
+ import { useSettingStore } from '@/platform/settings/settingStore'
+-import { buildFeedbackTypeformUrl } from '@/platform/support/config'
+ import { useTelemetry } from '@comfyorg/telemetry'
+ import type { ReleaseNote } from '@/platform/updates/common/releaseService'
+ import { useReleaseStore } from '@/platform/updates/common/releaseStore'
+ import { useCommandStore } from '@/platform/keybindings/commandStore'
+-import { getErrorMessage } from '@comfyorg/shared-frontend-utils/errorUtil'
+ import { electronAPI } from '@/utils/envUtil'
+ import { formatVersionAnchor } from '@/utils/formatUtil'
+ import { useConflictAcknowledgment } from '@/platform/customNodes/manager/composables/useConflictAcknowledgment'
+ import { useManagerDialog } from '@/platform/customNodes/manager/composables/dialogs/useManagerDialog'
+-import { useManagerState } from '@/platform/customNodes/manager/composables/useManagerState'
+-import { useComfyManagerService } from '@/platform/customNodes/manager/services/comfyManagerService'
+ import { ManagerTab } from '@/platform/customNodes/manager/types/comfyManagerTypes'
+ import { useOpenAgentPanel } from '@/workbench/extensions/agent/composables/agent/useOpenAgentPanel'
+-import { useAgentComposerStore } from '@/workbench/extensions/agent/stores/agent/agentComposerStore'
+ import { useAgentPanelStore } from '@/workbench/extensions/agent/stores/agent/agentPanelStore'
+ 
+ // Types
+@@ -225,7 +219,6 @@ const SUBMENU_CONFIG = {
+ // Composables
+ const config = reactive(injectConfigProviderContext(null) ?? {})
+ const { t } = useI18n()
+-const toast = useToast()
+ const { staticUrls, buildDocsUrl } = useExternalLink()
+ const releaseStore = useReleaseStore()
+ const commandStore = useCommandStore()
+@@ -234,12 +227,9 @@ const telemetry = useTelemetry()
+ const agentPanelStore = useAgentPanelStore()
+ const agentPanelScope = effectScope(true)
+ const agentPanel = agentPanelScope.run(() => useOpenAgentPanel('help_center'))!
+-let isMenuMounted = true
+ onBeforeUnmount(() => {
+-  isMenuMounted = false
+   if (!agentPanel.isOpening.value) agentPanelScope.stop()
+ })
+-const composerStore = useAgentComposerStore()
+ 
+ // Track when help center was opened
+ const openedAt = ref(Date.now())
+@@ -265,7 +255,6 @@ const isDevMode = computed(() => settingStore.get('Comfy.DevMode'))
+ // Use conflict acknowledgment state from composable
+ const { shouldShowRedDot: shouldShowManagerRedDot } =
+   useConflictAcknowledgment()
+-const { isNewManagerUI } = useManagerState()
+ 
+ const moreItems = computed<MenuItem[]>(() => {
+   const allMoreItems: MenuItem[] = [
+@@ -339,56 +328,6 @@ const moreMenuItem = computed(() =>
+ 
+ const menuItems = computed<MenuItem[]>(() => {
+   const items: MenuItem[] = [
+-    {
+-      key: 'feedback',
+-      type: 'item',
+-      icon: 'icon-[lucide--megaphone] size-4',
+-      label: t('helpCenter.feedback'),
+-      showExternalIcon: isCloud || isNightly,
+-      action: () => {
+-        trackResourceClick('help_feedback', isCloud || isNightly)
+-        if (isCloud || isNightly) {
+-          window.open(
+-            buildFeedbackTypeformUrl('help-center'),
+-            '_blank',
+-            'noopener,noreferrer'
+-          )
+-        } else {
+-          void commandStore.execute('Comfy.ContactSupport')
+-        }
+-        emit('close')
+-      }
+-    },
+-    {
+-      key: 'ask-agent',
+-      type: 'item',
+-      icon: 'icon-[lucide--astroid]',
+-      label: t('helpCenter.askAgent'),
+-      visible: showAskAgent.value,
+-      action: () => {
+-        trackResourceClick('agent', false)
+-        emit('close')
+-        void agentPanel
+-          .open()
+-          .then((opened) => {
+-            if (opened) composerStore.focusAtEnd()
+-          })
+-          .finally(() => {
+-            if (!isMenuMounted) agentPanelScope.stop()
+-          })
+-      }
+-    },
+-    {
+-      key: 'help',
+-      type: 'item',
+-      icon: 'icon-[lucide--message-circle-question]',
+-      label: t('helpCenter.help'),
+-      action: () => {
+-        trackResourceClick('help_feedback', false)
+-        void commandStore.execute('Comfy.ContactSupport')
+-        emit('close')
+-      }
+-    },
+     {
+       key: 'docs',
+       type: 'item',
+@@ -404,30 +343,6 @@ const menuItems = computed<MenuItem[]>(() => {
+         emit('close')
+       }
+     },
+-    {
+-      key: 'discord',
+-      type: 'item',
+-      icon: 'pi pi-discord',
+-      label: 'Discord',
+-      showExternalIcon: true,
+-      action: () => {
+-        trackResourceClick('discord', true)
+-        openExternalLink(staticUrls.discord)
+-        emit('close')
+-      }
+-    },
+-    {
+-      key: 'github',
+-      type: 'item',
+-      icon: 'icon-[lucide--github]',
+-      label: t('helpCenter.github'),
+-      showExternalIcon: true,
+-      action: () => {
+-        trackResourceClick('github', true)
+-        openExternalLink(staticUrls.github)
+-        emit('close')
+-      }
+-    }
+   ]
+ 
+   // System status page - only in cloud distributions
+@@ -464,19 +379,6 @@ const menuItems = computed<MenuItem[]>(() => {
+       }
+     })
+   }
+-  // Update ComfyUI - only for non-desktop, non-cloud with new manager UI
+-  if (!isDesktop && !isCloud && isNewManagerUI.value) {
+-    items.push({
+-      key: 'update-comfyui',
+-      type: 'item',
+-      icon: 'icon-[lucide--download]',
+-      label: t('helpCenter.updateComfyUI'),
+-      action: () => {
+-        onUpdateComfyUI()
+-        emit('close')
+-      }
+-    })
+-  }
+ 
+   items.push({
+     key: 'more',
+@@ -650,39 +552,6 @@ const onReinstall = (): void => {
+   }
+ }
+ 
+-const onUpdateComfyUI = async (): Promise<void> => {
+-  const { updateComfyUI, startQueue, rebootComfyUI, error } =
+-    useComfyManagerService()
+-
+-  toast.info(t('helpCenter.updateComfyUIStarted'), {
+-    description: t('helpCenter.updateComfyUIStartedDetail'),
+-    duration: 3000
+-  })
+-
+-  try {
+-    const result = await updateComfyUI({ is_stable: true })
+-    if (result !== null) await startQueue()
+-
+-    if (result === null || error.value) {
+-      toast.error(t('g.error'), {
+-        description: error.value || t('helpCenter.updateComfyUIFailed')
+-      })
+-      return
+-    }
+-
+-    toast.success(t('helpCenter.updateComfyUISuccess'), {
+-      description: t('helpCenter.updateComfyUISuccessDetail'),
+-      duration: 3000
+-    })
+-
+-    await rebootComfyUI()
+-  } catch (err) {
+-    toast.error(t('g.error'), {
+-      description: getErrorMessage(err) ?? t('g.unknownError')
+-    })
+-  }
+-}
+-
+ const onReleaseClick = (release: ReleaseNote): void => {
+   trackResourceClick('release_notes', true)
+   void releaseStore.handleShowChangelog(release.version, 'red_dot')

@@ -1,0 +1,563 @@
+browser_tests/fixtures/agentFollowerHostSocket.test.ts :: (file)
+browser_tests/fixtures/agentRequestResponseFixture.test.ts :: (file)
+browser_tests/fixtures/helpers/WorkflowHelper.test.ts :: (file)
+browser_tests/playwrightSelection.test.ts :: Live billing opt-in collects live billing only when explicitly enabled: enabled with a project filter
+browser_tests/playwrightSelection.test.ts :: Live billing opt-in collects live billing only when explicitly enabled: enabled without a project filter
+browser_tests/playwrightSelection.test.ts :: Staging smoke gate selection carries no tag that would make the shared fixture mock auth, billing and workspace
+browser_tests/playwrightSelection.test.ts :: Staging smoke gate selection keeps the live suite out of the chromium pre-merge collection, as testIgnore intends
+browser_tests/playwrightSelection.test.ts :: Staging smoke gate selection keeps the live suite out of the cloud pre-merge collection, as testIgnore intends
+browser_tests/playwrightSelection.test.ts :: Staging smoke gate selection needs the tag filter, because the bare cloud-live project is mostly local-SUT specs
+browser_tests/playwrightSelection.test.ts :: Staging smoke gate selection selects exactly the staging smoke spec under its tag
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry a write the sign-in check refused does not send a POST again when the 503 asks for a Retry-After past the cap
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry a write the sign-in check refused does not send a POST again when the 503 has a body that is not JSON
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry a write the sign-in check refused does not send a POST again when the 503 has no Retry-After
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry a write the sign-in check refused does not send a POST again when the 503 has no body
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry a write the sign-in check refused does not send a POST again when the 503 names another service
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry a write the sign-in check refused records one send and the first 503 when its timeout fires during the wait
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry a write the sign-in check refused records the write it sent twice
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry a write the sign-in check refused sends a write that succeeds once, as given, with no telemetry
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry status retry telemetry does not spend the budget before telemetry is ready
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry status retry telemetry records a request that gave up because Retry-After was too long
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry status retry telemetry records a request that got a non-retryable error after a retry
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry status retry telemetry records a request that recovered after a retry
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry status retry telemetry records a request that spent its attempts
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry status retry telemetry records a request whose timeout fired while it waited to retry
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry status retry telemetry records a retry that got no response and still rethrows the failure
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry status retry telemetry records at most 20 events per route and outcome each minute
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry status retry telemetry records nothing for a read that opted out of the status retry
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry status retry telemetry records nothing for a request that never saw a retryable status
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry status retry telemetry records nothing when the caller cancels while it waits to retry
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry status retry telemetry reports a host outside Comfy as other
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry status retry telemetry reports https://cloud.comfy.org/api/someone/alice only by its route group
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry status retry telemetry reports https://cloud.comfy.org/api/userdata/my-secret-project only by its route group
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry status retry telemetry reports https://cloud.comfy.org/api/workspaces/ws_8f2a91/members?token=secret only by its route group
+packages/api-client/src/fetchWithRetry.test.ts :: fetchWithRetry status retry telemetry still retries when discarding the retryable body fails
+packages/theme-core/src/resolveTheme.test.ts :: theme resolution built-in semantic tokens
+packages/theme-core/src/resolveTheme.test.ts :: theme resolution missing custom values use light defaults
+scripts/check-follower-document-mutations.test.ts :: follower document mutation guard accepts the current follower-core sources
+scripts/hooks/server-fact-hook.test.ts :: server-fact hook skip log records each fail-open skip in the git common dir and reports the weekly count
+scripts/hooks/server-fact-hook.test.ts :: server-fact hook skip log still fails open when the skip cannot be logged
+scripts/telemetry-redaction-workload.test.ts :: bounds the collisions telemetry workload in a cancellable process
+scripts/telemetry-redaction-workload.test.ts :: bounds the dotted telemetry workload in a cancellable process
+scripts/telemetry-redaction-workload.test.ts :: bounds the glued-boundary-run telemetry workload in a cancellable process
+scripts/telemetry-redaction-workload.test.ts :: bounds the glued-sibling-run telemetry workload in a cancellable process
+scripts/telemetry-redaction-workload.test.ts :: bounds the multi-start-query telemetry workload in a cancellable process
+scripts/telemetry-redaction-workload.test.ts :: bounds the multi-start-spaced telemetry workload in a cancellable process
+scripts/telemetry-redaction-workload.test.ts :: bounds the quote-boundary-run telemetry workload in a cancellable process
+scripts/telemetry-redaction-workload.test.ts :: bounds the spaced telemetry workload in a cancellable process
+src/base/common/downloadUtil.test.ts :: downloadUtil downloadFileAsBlob telemetry reports a abort download
+src/base/common/downloadUtil.test.ts :: downloadUtil downloadFileAsBlob telemetry reports a body_read download
+src/base/common/downloadUtil.test.ts :: downloadUtil downloadFileAsBlob telemetry reports a completed download
+src/base/common/downloadUtil.test.ts :: downloadUtil downloadFileAsBlob telemetry reports a http download
+src/base/common/downloadUtil.test.ts :: downloadUtil downloadFileAsBlob telemetry reports a network download
+src/base/common/downloadUtil.test.ts :: downloadUtil downloadFileAsBlob telemetry reports a timeout download
+src/base/common/downloadUtil.test.ts :: downloadUtil downloadFileAsBlob telemetry reports an unreported credential when fetch fails before attaching one
+src/base/common/downloadUtil.test.ts :: downloadUtil downloadFileAsBlob telemetry reports none for a bare cross-origin fetch
+src/base/common/downloadUtil.test.ts :: downloadUtil downloadFileAsBlob telemetry reports session-cookie for a bare same-origin fetch
+src/components/builder/builderViewOptions.test.ts :: setWorkflowDefaultView tracks telemetry with correct default_view
+src/components/builder/useBuilderSave.test.ts :: useBuilderSave graph success dialog callbacks onCancel closes dialog and switches to app mode
+src/components/builder/useBuilderSave.test.ts :: useBuilderSave save dialog callbacks onSave calls saveWorkflowAs with isApp and tracks telemetry
+src/components/builder/useBuilderSave.test.ts :: useBuilderSave save dialog callbacks onSave does not track or close when saveWorkflowAs returns falsy
+src/components/builder/useBuilderSave.test.ts :: useBuilderSave save dialog callbacks onSave passes isApp: false when saving as graph
+src/components/common/WorkflowActionsDropdown.test.ts :: WorkflowActionsDropdown opens the menu instead of toggling the mode when the active segment is clicked
+src/components/common/WorkflowActionsDropdown.test.ts :: WorkflowActionsDropdown renders and executes shared menu items under the real menu root
+src/components/common/WorkflowActionsDropdown.test.ts :: WorkflowActionsDropdown switches mode when the inactive segment is activated by keyboard
+src/components/common/WorkflowActionsDropdown.test.ts :: WorkflowActionsDropdown toggles the view mode when the inactive segment is clicked
+src/components/graph/SelectionToolbox.test.ts :: SelectionToolbox Ask agent asks about the selection from an example prompt with suggestion input method and closes
+src/components/graph/SelectionToolbox.test.ts :: SelectionToolbox Ask agent closes on Escape from both input and focused example prompt buttons without bubbling
+src/components/graph/SelectionToolbox.test.ts :: SelectionToolbox Ask agent offers media prompts for a Load Image node
+src/components/graph/SelectionToolbox.test.ts :: SelectionToolbox Ask agent offers the multiple-node prompts for three nodes
+src/components/graph/SelectionToolbox.test.ts :: SelectionToolbox Ask agent opens the composer with example prompts for one node and keeps them visible while typing
+src/components/graph/SelectionToolbox.test.ts :: SelectionToolbox Ask agent turns the toolbar into the composer and tracks the button click
+src/components/graph/SelectionToolbox.test.ts :: SelectionToolbox opens info and tracks a successful click
+src/components/helpcenter/HelpCenterMenuContent.test.ts :: HelpCenterMenuContent ComfyUI update reports queue startup failure without rebooting
+src/components/helpcenter/HelpCenterMenuContent.test.ts :: HelpCenterMenuContent ComfyUI update reports submission failure without rebooting
+src/components/helpcenter/HelpCenterMenuContent.test.ts :: HelpCenterMenuContent ComfyUI update starts accepted update work before requesting a reboot
+src/components/helpcenter/HelpCenterMenuContent.test.ts :: HelpCenterMenuContent ask agent item closes the menu before the consent dialog shows
+src/components/helpcenter/HelpCenterMenuContent.test.ts :: HelpCenterMenuContent ask agent item opens the agent panel from the help center and closes the menu
+src/components/helpcenter/HelpCenterMenuContent.test.ts :: HelpCenterMenuContent ask agent item separates the agent group from the rest with a divider after Help & Support
+src/components/helpcenter/HelpCenterMenuContent.test.ts :: HelpCenterMenuContent ask agent item sits between Give Feedback and Help & Support
+src/components/helpcenter/HelpCenterMenuContent.test.ts :: HelpCenterMenuContent ask agent item still opens the panel after the closed menu unmounts
+src/components/helpcenter/HelpCenterMenuContent.test.ts :: HelpCenterMenuContent ask agent item switches an open panel back to the chat
+src/components/helpcenter/HelpCenterMenuContent.test.ts :: HelpCenterMenuContent feedback item falls back to Comfy.ContactSupport on OSS builds
+src/components/helpcenter/HelpCenterMenuContent.test.ts :: HelpCenterMenuContent feedback item opens the Typeform survey tagged with help-center source on Cloud
+src/components/helpcenter/HelpCenterMenuContent.test.ts :: HelpCenterMenuContent feedback item opens the Typeform survey tagged with help-center source on Nightly
+src/components/searchbox/NodeSearchBox.test.ts :: NodeSearchBox cancels pending search telemetry when unmounted after 100 ms
+src/components/searchbox/NodeSearchBox.test.ts :: NodeSearchBox cancels pending search telemetry when unmounted after 50 ms
+src/components/searchbox/NodeSearchBox.test.ts :: NodeSearchBox tracks selection with the typed query
+src/components/searchbox/v2/NodeSearchContent.test.ts :: NodeSearchContent asking the agent asks the agent on click
+src/components/searchbox/v2/NodeSearchContent.test.ts :: NodeSearchContent asking the agent moves the selection back to the first result when the query changes
+src/components/searchbox/v2/NodeSearchContent.test.ts :: NodeSearchContent asking the agent offers the agent last, not selected, after the results
+src/components/searchbox/v2/NodeSearchContent.test.ts :: NodeSearchContent asking the agent offers the agent, selected, when nothing matches
+src/components/sidebar/SidebarHelpCenterIcon.test.ts :: SidebarHelpCenterIcon mounts the Typeform embed container wired to the feedback form
+src/components/sidebar/tabs/ModelLibrarySidebarTab.test.ts :: ModelLibrarySidebarTab asking the agent offers the agent after matching models
+src/components/sidebar/tabs/ModelLibrarySidebarTab.test.ts :: ModelLibrarySidebarTab asking the agent says nothing matched and offers the agent
+src/components/sidebar/tabs/ModelLibrarySidebarTab.test.ts :: ModelLibrarySidebarTab shows the workspace library on a custom deployment
+src/components/sidebar/tabs/ModelLibrarySidebarTab.test.ts :: ModelLibrarySidebarTab workspace library hides workspace models the search does not match
+src/components/sidebar/tabs/ModelLibrarySidebarTab.test.ts :: ModelLibrarySidebarTab workspace library reads the workspace library again on Refresh
+src/components/sidebar/tabs/NodeLibrarySidebarTabV2.test.ts :: NodeLibrarySidebarTabV2 asking the agent from All nodes offers the agent after the results too
+src/components/sidebar/tabs/NodeLibrarySidebarTabV2.test.ts :: NodeLibrarySidebarTabV2 asking the agent from All nodes offers the agent under the empty state and asks about the query
+src/composables/useExternalLink.test.ts :: useExternalLink buildDocsUrl tags the docs URL with the campaign
+src/composables/useExternalLink.test.ts :: useExternalLink staticUrls should provide common external URLs
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags agentInAppExperienceEnabled is true once the authenticated config grants it
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags agentInAppExperienceEnabled keeps this session granted when a later refresh fails transiently
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags auth-gated flags on cloud falls back to api.getServerFeature when authenticated config omits the flag
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags auth-gated flags on cloud prefers authenticated remoteConfig over the server feature fallback
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags auth-gated flags on cloud resolves a persisted true as a boolean during the auth window
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags auth-gated flags on cloud returns the cached session value during the auth window
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags billingNewUxEnabled off cloud, from the flags local reads from Cloud follows Cloud while the handoff is open
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags billingNewUxEnabled reads the billing rollout from /features
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags customDeploymentsEditorEnabled turns on from remote config
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags deploymentCompatibilityMarksEnabled turns on from remote config
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags feature flag telemetry does not report when getters are only read
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags feature flag telemetry is a no-op without a telemetry dispatcher
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags feature flag telemetry synchronizes resolved values when their sources change
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags hostedBillingDestination enables the hosted app only on the billing_web variant
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags hostedBillingDestination stays on stripe when the server reports nothing, even with a development URL configured
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags modelUploadFolders lists the folders the server accepts uploads into
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags nodeLibraryEssentialsEnabled lets a remote config false turn off the nightly default
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags openOnCloudEnabled follows a remote config true over the dev=false default
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags openOnCloudUseLocalAgentEnabled uses only a boolean true from remote config: boolean false
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags openOnCloudUseLocalAgentEnabled uses only a boolean true from remote config: boolean true
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags openOnCloudUseLocalAgentEnabled uses only a boolean true from remote config: string "true"
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags partnerNodeGovernanceEnabled uses the workspace eligibility flag
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags resolves CRDT diagnostics from the flag: true
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags runtimeLibraryModelsEnabled turns on from remote config
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags supportsModelTypeTags uses the remote config value
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags unifiedBillingSettingsEnabled off cloud follows the flag as it changes on local web
+src/composables/useFeatureFlags.test.ts :: useFeatureFlags unifiedBillingSettingsEnabled off cloud is true on local web with local_billing_web on
+src/composables/useUrlActionLoaders.test.ts :: useUrlActionLoaders clears the other params but leaves a newer workflow-id link and its stash
+src/composables/useUrlActionLoaders.test.ts :: useUrlActionLoaders does not instantiate or run any loader off cloud
+src/composables/useUrlActionLoaders.test.ts :: useUrlActionLoaders isolates a settings-loader failure so it does not abort the boot chain
+src/composables/useUrlActionLoaders.test.ts :: useUrlActionLoaders payment links that name a workspace after a switch reload landing on workspace-b, passes workspaceLinkRefused true
+src/composables/useUrlActionLoaders.test.ts :: useUrlActionLoaders payment links that name a workspace passes workspaceLinkRefused true for a workspace the viewer could not switch…
+src/composables/useUrlActionLoaders.test.ts :: useUrlActionLoaders payment links that name a workspace passes workspaceLinkRefused true for an invalid workspace
+src/composables/useUrlActionLoaders.test.ts :: useUrlActionLoaders payment links that name a workspace refuses payment when a deployment link consumed the workspace target
+src/composables/useUrlActionLoaders.test.ts :: useUrlActionLoaders recovers an interrupted checkout after every URL loader has run
+src/composables/useUrlActionLoaders.test.ts :: useUrlActionLoaders reports a checkout-recovery failure instead of rejecting unhandled
+src/composables/useUrlActionLoaders.test.ts :: useUrlActionLoaders resolves without waiting for checkout recovery to settle
+src/composables/useUrlActionLoaders.test.ts :: useUrlActionLoaders runs the later loaders and clears their params while a workflow-id link is pending
+src/composables/useUrlActionLoaders.test.ts :: useUrlActionLoaders skips checkout recovery when a switch reload is in flight
+src/composables/useUrlActionLoaders.test.ts :: useUrlActionLoaders skips the later loaders and lets a newer workflow-id link held in a navigation guard land
+src/config/comfyApi.test.ts :: API base URL honors a server-provided HTTPS override
+src/config/comfyApi.test.ts :: API base URL removes a trailing slash from the override
+src/config/comfyApi.test.ts :: Cloud base URL honors a server-provided HTTPS override
+src/config/comfyApi.test.ts :: Cloud base URL removes a trailing slash from the override
+src/config/comfyApi.test.ts :: Platform base URL honors a server-provided HTTPS override
+src/config/comfyApi.test.ts :: Platform base URL removes a trailing slash from the override
+src/extensions/core/index.cloud.test.ts :: core extensions in a nightly cloud build skip node templates and register the cloud extensions and feedback button after the agent panel
+src/extensions/core/index.cloudAgentFailure.test.ts :: cloud core extensions when the Agent panel cannot load keeps loading the remaining extensions and reports the failure
+src/extensions/core/index.cloudAgentRejection.test.ts :: cloud core extensions when the Agent panel chunk import rejects keeps loading the remaining extensions and reports the failure with its cause
+src/extensions/core/index.cloudExtensionFailure.test.ts :: cloud core extensions when a chunk import resolves without its export skips the broken extensions, keeps the rest, and reports each failure
+src/extensions/core/index.cloudModuleRejection.test.ts :: cloud core extensions when a chunk import rejects skips the broken extension, keeps the rest, and reports the failure
+src/extensions/core/index.cloudSessionCookieLogoutFallback.test.ts :: cloud session cookie logout fallback when the extension fails to load still clears the pending OAuth request on logout and sends no session request
+src/extensions/core/index.test.ts :: core extensions registers the core extensions once, in their fixed order
+src/extensions/core/load3d/components/modelThumbnail.test.ts :: generateModelThumbnail redacts credentials from protocol-relative URLs before reporting
+src/extensions/core/load3d/components/modelThumbnail.test.ts :: generateModelThumbnail reports non-Error loader rejections as sanitized errors
+src/extensions/core/load3d/components/modelThumbnail.test.ts :: generateModelThumbnail reports non-stringifiable loader rejections as sanitized errors
+src/extensions/core/touchCanvasAccess.test.ts :: canvasOrReport reports why the canvas is missing, once per entry point
+src/i18n.creditUnit.test.ts :: credits.creditUnit in Russian reads 1 as Кредит under the app plural rule
+src/i18n.creditUnit.test.ts :: credits.creditUnit in Russian reads 1.5 as Кредита under the app plural rule
+src/i18n.creditUnit.test.ts :: credits.creditUnit in Russian reads 2 as Кредита under the app plural rule
+src/i18n.creditUnit.test.ts :: credits.creditUnit in Russian reads 21 as Кредит under the app plural rule
+src/i18n.creditUnit.test.ts :: credits.creditUnit in Russian reads 5 as Кредитов under the app plural rule
+src/i18n.creditUnit.test.ts :: credits.creditUnit in Russian reads 7 as Кредитов under the app plural rule
+src/i18n.literalMessages.test.ts :: literal at signs in locale messages ar renders contact email and username prefix without compiler errors
+src/i18n.literalMessages.test.ts :: literal at signs in locale messages de renders contact email and username prefix without compiler errors
+src/i18n.literalMessages.test.ts :: literal at signs in locale messages en renders contact email and username prefix without compiler errors
+src/i18n.literalMessages.test.ts :: literal at signs in locale messages es renders contact email and username prefix without compiler errors
+src/i18n.literalMessages.test.ts :: literal at signs in locale messages fa renders contact email and username prefix without compiler errors
+src/i18n.literalMessages.test.ts :: literal at signs in locale messages fr renders contact email and username prefix without compiler errors
+src/i18n.literalMessages.test.ts :: literal at signs in locale messages he renders contact email and username prefix without compiler errors
+src/i18n.literalMessages.test.ts :: literal at signs in locale messages it renders contact email and username prefix without compiler errors
+src/i18n.literalMessages.test.ts :: literal at signs in locale messages ja renders contact email and username prefix without compiler errors
+src/i18n.literalMessages.test.ts :: literal at signs in locale messages ko renders contact email and username prefix without compiler errors
+src/i18n.literalMessages.test.ts :: literal at signs in locale messages pt-BR renders contact email and username prefix without compiler errors
+src/i18n.literalMessages.test.ts :: literal at signs in locale messages ru renders contact email and username prefix without compiler errors
+src/i18n.literalMessages.test.ts :: literal at signs in locale messages tr renders contact email and username prefix without compiler errors
+src/i18n.literalMessages.test.ts :: literal at signs in locale messages zh renders contact email and username prefix without compiler errors
+src/i18n.literalMessages.test.ts :: literal at signs in locale messages zh-TW renders contact email and username prefix without compiler errors
+src/lib/litegraph/src/LGraphNode.namedValuesShadowDiff.test.ts :: LGraphNode configure named values shadow diff does not emit the retired per-node event for a mismatch
+src/lib/litegraph/src/linkDeduplication.conflictingOrigins.test.ts :: normalizeConfiguredTopology with conflicting origins (#15577) does not fire LinkDedupDrop for a same-origin remap
+src/lib/litegraph/src/linkDeduplication.conflictingOrigins.test.ts :: normalizeConfiguredTopology with conflicting origins (#15577) fires LinkDedupDrop exactly once with the dropped/survivor ids and target when origins differ
+src/platform/assets/components/AssetBrowserModal.test.ts :: AssetBrowserModal asking the agent when a search finds nothing closes the browser and hands the node pick to the agent when opened from a widget
+src/platform/assets/components/AssetBrowserModal.test.ts :: AssetBrowserModal asking the agent when a search finds nothing offers the agent and asks about the query, closing the browser
+src/platform/assets/components/UploadModelDestination.test.ts :: UploadModelDialog destination offers this deployment, its build link and a file while the library takes no files
+src/platform/assets/components/UploadModelDestination.test.ts :: UploadModelDialog destination opens the deployment's build step from the build link
+src/platform/assets/stores/assetsStore.test.ts :: deployment Model Library clears cached library cards and pending reads when runtime support is disabled
+src/platform/assets/stores/assetsStore.test.ts :: deployment Model Library clears private cards and rejects pending reads after a identity change
+src/platform/assets/stores/assetsStore.test.ts :: deployment Model Library clears private cards and rejects pending reads after a workspace change
+src/platform/assets/stores/assetsStore.test.ts :: deployment Model Library ignores an older library response after a refresh replaces it
+src/platform/assets/stores/assetsStore.test.ts :: deployment Model Library keeps only the runtime winner for each folder and name across pages
+src/platform/assets/stores/assetsStore.test.ts :: deployment Model Library keeps unshadowed memberships after a library collision in type mode false
+src/platform/assets/stores/assetsStore.test.ts :: deployment Model Library keeps unshadowed memberships after a library collision in type mode true
+src/platform/assets/stores/assetsStore.test.ts :: deployment Model Library keeps unshadowed memberships after a release collision in type mode true
+src/platform/assets/stores/assetsStore.test.ts :: deployment Model Library omits library models the deployment cannot download: ipadapter/style.safetensors
+src/platform/assets/stores/assetsStore.test.ts :: deployment Model Library omits library models the deployment cannot download: loras/legacy.ckpt
+src/platform/assets/stores/assetsStore.test.ts :: deployment Model Library omits library models the deployment cannot download: loras/nested/style.safetensors
+src/platform/assets/stores/assetsStore.test.ts :: deployment Model Library reports a rejected teammate metadata save and restores the original details
+src/platform/assets/stores/assetsStore.test.ts :: deployment Model Library shows a completed upload without reopening the library
+src/platform/assets/stores/assetsStore.test.ts :: deployment Model Library updates library metadata and model type through the visible cache key and removes deleted cards on refresh
+src/platform/assets/stores/assetsStore.test.ts :: deployment Model Library walks both sources and keeps Release collisions in model type mode false
+src/platform/assets/stores/assetsStore.test.ts :: deployment Model Library walks both sources and keeps Release collisions in model type mode true
+src/platform/customNodes/customNodeScripts.test.ts :: reportCustomNodeLoadFailures strips query strings from a failure message before naming it in the stack
+src/platform/extensions/services/extensionLoader.test.ts :: extension loading loadExtensions times the core and custom imports as separate subphases
+src/platform/onboarding/onboardingTourStore.registeredTour.test.ts :: (file)
+src/platform/onboarding/onboardingTourStore.test.ts :: (file)
+src/platform/queue/components/job/JobDetailsPopover.test.ts :: JobDetailsPopover on a failed job asks the agent about the failure
+src/platform/settings/settingStore.test.ts :: useSettingStore get and set does not track hidden settings by default
+src/platform/settings/settingStore.test.ts :: useSettingStore get and set does not track telemetry when persistence fails
+src/platform/settings/settingStore.test.ts :: useSettingStore get and set does not track visible settings that opt out
+src/platform/settings/settingStore.test.ts :: useSettingStore get and set ships previous/new values when the setting opts into includeValues
+src/platform/settings/settingStore.test.ts :: useSettingStore get and set tracks hidden settings that opt in, without shipping values by default
+src/platform/settings/settingStore.test.ts :: useSettingStore get and set tracks visible settings with values by default
+src/platform/settings/settingStore.test.ts :: useSettingStore get and set tracks visible settings without values when values opt out
+src/platform/settings/settingStore.test.ts :: useSettingStore setMany should not call API when all values are unchanged
+src/platform/settings/settingStore.test.ts :: useSettingStore setMany tracks only the settings in a batch that opt in
+src/platform/support/config.test.ts :: buildSupportUrl points the billing form at its Pylon form
+src/platform/support/config.test.ts :: buildSupportUrl points the bug form at its Pylon form
+src/platform/support/config.test.ts :: buildSupportUrl points the question form at its Pylon form
+src/platform/support/config.test.ts :: buildSupportUrl pre-fills the form with the user's email and id
+src/platform/support/feedbackDialog.test.ts :: openFeedbackDialog does not throw when telemetry is unavailable
+src/platform/support/feedbackDialog.test.ts :: openFeedbackDialog includes the logged-in user email as a hidden field
+src/platform/support/feedbackDialog.test.ts :: openFeedbackDialog opens the feedback form tagged with distribution and source
+src/platform/support/feedbackDialog.test.ts :: openFeedbackDialog tracks the button click tagged with the opening source
+src/platform/support/openSupportForm.test.ts :: openSupportForm opens the form in a new tab pre-filled with the signed-in user's details
+src/platform/theme/applyTheme.test.ts :: applyTheme writes legacy variables and clears aliases when returning to core dark
+src/platform/theme/legacyThemeMigration.test.ts :: saved legacy theme migration keeps built-in and custom themes available when persistence fails
+src/platform/theme/legacyThemeMigration.test.ts :: saved legacy theme migration preserves built-ins and authored colors with selection custom_dark
+src/platform/theme/legacyThemeMigration.test.ts :: saved legacy theme migration preserves built-ins and authored colors with selection dark
+src/platform/theme/legacyThemeMigration.test.ts :: saved legacy theme migration preserves built-ins and authored colors with selection undefined
+src/platform/theme/legacyThemeMigration.test.ts :: saved legacy theme migration replaces a saved selection absent from the preset registry with Dark
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links clears the other URL actions while a link from the stash waits for a workspace change
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links does nothing outside Cloud
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links keeps a boot link opened when another navigation cancels its URL cleanup, and clears it later without reopening
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links keeps a stashed link until the deployment navigation finishes
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links keeps a stashed link until the workspace navigation finishes
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links keeps the intent if the workspace changes during the lookup
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links leaves a link the browser navigated to while an earlier lookup waited
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links leaves a newer empty link a navigation guard holds after a newer guard-held link superseded the lookup
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links leaves the link when the browser finished navigating to a newer link while an opened link cleared the URL
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links leaves the link when the browser navigated elsewhere with the same link while an opened link cleared the URL
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links opens and clears nothing when the editor unmounts while the lookup waits
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links opens nothing and leaves restored tabs on 404
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links opens the sidebar file the workflow id names, in front of restored tabs
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links refuses an out-of-sync workflow with a missing file in details and opens nothing
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links refuses an out-of-sync workflow with a reason outside details and opens nothing
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links refuses an out-of-sync workflow with a reason this release does not know and opens nothing
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links refuses an out-of-sync workflow with an ambiguous name in details and opens nothing
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links refuses an out-of-sync workflow with mismatched content in details and opens nothing
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links refuses an out-of-sync workflow with no reason and opens nothing
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links refuses an out-of-sync workflow with no sidebar path in details and opens nothing
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links reports a path outside the workflows folder as an opening error rather than a missing workflow
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links reports a path that leaves the workflows folder as an opening error rather than a missing workflow
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links reports a reply without a path as an opening error rather than a missing workflow
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links reports an empty link once when another navigation cancels its URL cleanup, and clears it later
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links reports invalid JSON as an opening error rather than a missing workflow
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links reports one result across boot consumers when URL cleanup fails
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links reports server error as an opening error rather than a missing workflow
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links treats a 409 with a body that is not JSON as out of sync for an unknown reason
+src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts :: workflow-id links treats a 409 with another code as out of sync for an unknown reason
+src/platform/workflow/templates/components/TemplateFilterControls.test.ts :: TemplateFilterControls renders a trigger for each filter
+src/platform/workflow/templates/components/WorkflowTemplateSelectorDialog.test.ts :: template picker close lifecycle finishes the closed session after graph load false result
+src/platform/workflow/templates/components/WorkflowTemplateSelectorDialog.test.ts :: template picker close lifecycle finishes the closed session after graph load rejection
+src/platform/workflow/templates/components/WorkflowTemplateSelectorDialog.test.ts :: template picker close lifecycle finishes the closed session after graph load success
+src/platform/workflow/templates/components/WorkflowTemplateSelectorDialog.test.ts :: template picker close lifecycle keeps a reopened picker open when another graph load is busy
+src/platform/workflow/templates/components/WorkflowTemplateSelectorDialog.test.ts :: template picker close lifecycle keeps the picker open after a fetch failure
+src/platform/workflow/templates/components/WorkflowTemplateSelectorDialog.test.ts :: template search with no results offers the agent and asks about the search, closing the picker
+src/platform/workflow/templates/components/WorkflowTemplateSelectorDialog.test.ts :: template search with no results tells the agent which filters were on
+src/platform/workflow/templates/composables/useTemplateFiltering.test.ts :: useTemplateFiltering Search relevance (MiniSearch) reports the visible sort to telemetry, not the persisted browse sort
+src/platform/workflow/templates/composables/useTemplateFiltering.test.ts :: useTemplateFiltering does not track filter changes when returning to the default sort
+src/platform/workflow/templates/composables/useWorkflowTemplateSelectorDialog.test.ts :: useWorkflowTemplateSelectorDialog show tracks telemetry with source
+src/platform/workflowErrors/errorCatalog/errorMessageResolver.test.ts :: errorMessageResolver a run Cloud refused with a served reason explains the reason manual_block
+src/platform/workflowErrors/errorCatalog/errorMessageResolver.test.ts :: errorMessageResolver a run Cloud refused with a served reason explains the reason project_cap_exceeded
+src/platform/workflowErrors/errorCatalog/errorMessageResolver.test.ts :: errorMessageResolver a run Cloud refused with a served reason explains the reason user_cap_exceeded
+src/platform/workflowErrors/errorCatalog/errorMessageResolver.test.ts :: errorMessageResolver a run Cloud refused with a served reason explains the reason workspace_cap_exceeded
+src/platform/workflowErrors/errorCatalog/errorMessageResolver.test.ts :: errorMessageResolver a run Cloud refused with a served reason falls back to English when the active locale lacks the sentence
+src/platform/workflowErrors/errorCatalog/errorMessageResolver.test.ts :: errorMessageResolver resolves unknown validation errors to fallback catalog copy
+src/platform/workflowErrors/errorCatalog/promptErrorResolver.test.ts :: resolvePromptErrorMessage for a hard-cap refusal keeps the deployment sentence free of a reset date
+src/platform/workflowErrors/errorCatalog/promptErrorResolver.test.ts :: resolvePromptErrorMessage for a hard-cap refusal names the budget, its reset date and that running jobs may stop on Cloud
+src/platform/workflowErrors/missingModel/components/MissingModelRow.test.ts :: MissingModelRow ask agent keeps the model path intact in the accessible name
+src/platform/workflowErrors/missingModel/components/MissingModelRow.test.ts :: MissingModelRow ask agent offers the agent in cloud when the model cannot be imported
+src/platform/workflowErrors/missingModel/components/MissingModelRow.test.ts :: MissingModelRow ask agent offers the agent when no download or import can resolve the model
+src/platform/workflowErrors/panel/ErrorNodeCard.test.ts :: ErrorNodeCard.vue opens GitHub issues search when Find Issue button is clicked
+src/platform/workflowErrors/panel/ErrorNodeCard.test.ts :: ErrorNodeCard.vue opens the Report a Bug form when Get Help button is clicked
+src/platform/workflowErrors/panel/MissingPackGroupRow.test.ts :: Ask agent where the row would otherwise end hands over every node type the pack is missing
+src/platform/workflowErrors/panel/MissingPackGroupRow.test.ts :: Ask agent where the row would otherwise end offers it when the manager is unavailable to install
+src/platform/workflowErrors/panel/MissingPackGroupRow.test.ts :: Ask agent where the row would otherwise end offers it when the registry has no entry for the pack
+src/platform/workflowErrors/panel/MissingPackGroupRow.test.ts :: Ask agent where the row would otherwise end tells the agent the pack is simply unknown to the registry
+src/platform/workflowErrors/panel/MissingPackGroupRow.test.ts :: Ask agent where the row would otherwise end tells the agent the registry has the pack but can’t install it here
+src/platform/workflowErrors/panel/TabErrors.test.ts :: TabErrors.vue copies the partial diagnostic report for a runtime error
+src/platform/workflowErrors/panel/TabErrors.test.ts :: TabErrors.vue inserts a card chip and an all-issues chip from the panel buttons
+src/platform/workflowErrors/panel/TabErrors.test.ts :: TabErrors.vue keeps the footer on every issue while search narrows the list
+src/platform/workflowErrors/panel/useErrorActions.test.ts :: useErrorActions contactSupport still opens the form when telemetry is unavailable
+src/platform/workflowErrors/panel/useErrorActions.test.ts :: useErrorActions contactSupport tracks the help resource click and opens the Report a Bug form
+src/platform/workflowErrors/panel/useErrorActions.test.ts :: useErrorActions findOnGitHub tracks the click and opens a URL-encoded issue search with " is:issue" appended
+src/platform/workflowErrors/panel/useErrorActions.test.ts :: useErrorActions openGitHubIssues still opens the link when telemetry is unavailable
+src/platform/workflowErrors/panel/useErrorActions.test.ts :: useErrorActions openGitHubIssues tracks the button click and opens the GitHub issues URL in a new tab
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a requested replay hides an active replay when the account changes
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a requested replay is spent by a link that delivers the tour instead of the screen
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a requested replay is spent by the boot that shows the screen
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a requested replay leaves the invariant intact for everyone who did not ask
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a requested replay never covers restored work with the template browser when below the md breakpoint
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a requested replay never covers restored work with the template browser when not on cloud
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a requested replay never covers restored work with the template browser when subscription disabled
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a requested replay onboards a returning user whose tutorial is already complete
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a requested replay onboards over restored work, because this user asked for onboarding
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a requested replay stands until a boot can show the screen, so eligibility this boot lacked is not lost
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a requested replay stands when the link refused to start a tour, which served nothing
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a workflow that arrived by URL does not fire on a fresh startup
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a workflow that arrived by URL does not fire on a restored startup
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a workflow that arrived by URL drops the template pins when a share link replaced the graph
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a workflow that arrived by URL keeps the account eligible when the link loaded nothing to tour
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a workflow that arrived by URL leaves a non-candidate alone
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a workflow that arrived by URL leaves the completion flag alone when the engine refused to start
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a workflow that arrived by URL offers no tour when nothing the user asked for arrived (cancelled)
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a workflow that arrived by URL offers no tour when nothing the user asked for arrived (failed)
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a workflow that arrived by URL offers no tour when nothing the user asked for arrived (not-present)
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a workflow that arrived by URL offers the tour over a shared workflow that loaded, which has no template id
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a workflow that arrived by URL offers the tour over a shared workflow that loaded-without-assets, which has no template id
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry a workflow that arrived by URL passes a template id through so its pins beat the heuristic
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry handing the screen over to the first-run tour cancels a deferred handoff across an account round trip
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry handing the screen over to the first-run tour hides the screen before it asks for the tour
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry handing the screen over to the first-run tour holds the screen across the handoff, from the dismissal until the tour opens
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry handing the screen over to the first-run tour keeps account B's hold when account A's stale handoff completes
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry handing the screen over to the first-run tour releases a pending handoff hold at the account boundary
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry handing the screen over to the first-run tour releases the screen when the handoff produces no tour
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry handing the screen over to the first-run tour releases the screen when the tour throws
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry keeps the screen up when eligibility changes underneath it
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry leaves a completed user alone
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry marks a url-intent startup completed once its tour starts, without taking over the screen
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry marks the tutorial completed only once the user acts
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry never onboards over restored work, even for an apparent new user
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry reports a tutorial flag write that fails instead of only logging it
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry runs a url-intent boot to the end for a share link with below the md breakpoint, offering no tour and keeping eligibility
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry runs a url-intent boot to the end for a share link with new-user state undetermined, offering no tour and keeping eligibility
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry runs a url-intent boot to the end for a share link with subscription disabled, offering no tour and keeping eligibility
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry runs a url-intent boot to the end for a template link with below the md breakpoint, offering no tour and keeping eligibility
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry runs a url-intent boot to the end for a template link with new-user state undetermined, offering no tour and keeping eligibility
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry runs a url-intent boot to the end for a template link with subscription disabled, offering no tour and keeping eligibility
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry settles the first-run decision on a fresh startup rather than leaving it pending
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry settles the first-run decision on a url-intent startup rather than leaving it pending
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry telling the Agent whether this launch is a local first run captures the first run before the tutorial flag is written
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry telling the Agent whether this launch is a local first run does not mark a launch that restored work
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry telling the Agent whether this launch is a local first run does not mark a user who already finished the tutorial
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry telling the Agent whether this launch is a local first run marks a fresh local launch of a user who has not finished the tutorial
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry telling the Agent whether this launch is a local first run marks a url-intent local launch of a user who has not finished the tutorial
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry telling the Agent whether this launch is a local first run never marks a cloud launch, which has its own first-run screen
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry tours a template link on the boot after one that only deferred
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what a fresh user sees leaves the tutorial unmarked for below the md breakpoint, so a later boot can still onboard
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what a fresh user sees leaves the tutorial unmarked for new-user state undetermined, so a later boot can still onboard
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what a fresh user sees leaves the tutorial unmarked for subscription disabled, so a later boot can still onboard
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what a fresh user sees marks the tutorial completed for a returning user, which no later boot can lift
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what a fresh user sees marks the tutorial completed for not on cloud, which no later boot can lift
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what a fresh user sees onboards a user whose earlier boot was only transiently ineligible
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what a fresh user sees opens the template browser instead, with a returning user
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what a fresh user sees opens the template browser instead, with below the md breakpoint
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what a fresh user sees opens the template browser instead, with new-user state undetermined
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what a fresh user sees opens the template browser instead, with not on cloud
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what a fresh user sees opens the template browser instead, with subscription disabled
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what a fresh user sees shares first-run state across consumers during one boot
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what a fresh user sees shows Getting Started to a candidate
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what the boot reports to surfaces that must yield to it gives up with false only once the grace period has fully passed
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what the boot reports to surfaces that must yield to it resolves at once for a subscriber that arrives after the boot reported
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what the boot reports to surfaces that must yield to it settles a fresh boot as soon as the screen stage has run
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what the boot reports to surfaces that must yield to it settles a url-intent boot only once the url stage has run
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what the boot reports to surfaces that must yield to it settles even when the screen stage throws
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what the boot reports to surfaces that must yield to it settles the startup decision even when the tour fails to start
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what the boot reports to surfaces that must yield to it shares one grace timer across every waiter
+src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts :: useFirstRunEntry what the boot reports to surfaces that must yield to it stays undecided while a url-intent tour is still starting
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController a run behind a dropped socket gives up on a stagnated job that leaves an error and a stale status
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController a run behind a dropped socket keeps a completed run that drops out of the queue as it finishes
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController a run behind a dropped socket keeps a failed run that leaves the queue after reporting
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController a run behind a dropped socket keeps a run that landed while the socket was gone
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController a run behind a dropped socket keeps waiting when the socket comes back
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController a run behind a dropped socket leaves a run accepted but still waiting for a machine alone
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController a run behind a dropped socket leaves a run that is still reporting alone
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController a run behind a dropped socket leaves an accepted run past the acceptance deadline alone
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController a run behind a dropped socket lets a recovered socket cancel every retry that preceded it
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController a run behind a dropped socket lets the offline grace outlive the acceptance deadline
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController a run behind a dropped socket stays failed when an unrelated workflow churns the status map
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController a run behind a dropped socket stops promising a result once the queue lets go of its job
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController a run behind a dropped socket stops promising a result once the socket stays gone
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController a run behind a dropped socket stops promising a result the queue never accepted
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController a run behind a dropped socket stops promising a result when a running job is dropped mid-run
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController run outcome ends the tour when the user swaps to a workflow its ids do not describe
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController run outcome ends the tour when the user switches into the linear view mid-walk
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController run outcome gives up on a run the queue refused
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController run outcome gives up on a run the validator refused before it reached a node
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController run outcome hands the last step to the engine like any other
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController run outcome hands the next tour a run state of its own
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController run outcome ignores a run that finished for another workflow
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController run outcome keeps the tour running while its own workflow stays active
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController run outcome leaves a run it never saw start alone
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController run outcome leaves errors alone until the tour has run something
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController run outcome moves on with the Run click rather than waiting out the run
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController run outcome remembers a run that landed after the queue drops its status
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController run outcome reports a run still in flight
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController run outcome says so when the run produced nothing
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController run outcome stops promising a result once the user stops the run
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController run outcome tells a run that landed apart from one that never started
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController starting cancels before starting when its caller becomes ineligible
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController starting cleans up a cancelled renderer enable when no next handoff arrives
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController starting cleans up when the successor adopting a pending enable is cancelled
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController starting hands back the canvas targets when the engine turns the start down
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController starting hands back the renderer when the engine turns the start down
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController starting keeps the renderer enabled when the next handoff starts its tour
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController starting leaves a renderer the user already had switched on
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController starting leaves the workflow undimmed before taking the screen over
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController starting preserves an armed nudge when renderer setup is cancelled
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController starting refuses to open on a viewport below the desktop layout
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController starting refuses to open over the linear view, which hides the canvas
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController starting refuses to open when the canvas goes away during the intro preview
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController starting restores the renderer after its enable fails to persist
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController starting starts nothing over a tour that is already running
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController starting starts only the latest overlapping preview
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController starting transfers a pending renderer enable to the next handoff for cleanup
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController starting turns on the renderer whose nodes it spotlights
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the nudge arms only once the tour is over
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the nudge arms whatever the run did
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the nudge congratulates a tour the user walked to the end
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the nudge congratulates nobody for a tour a lost context ended
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the nudge congratulates nobody for a tour a missing target tore down
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the nudge congratulates nobody for a tour the paywall parked
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the nudge congratulates nobody for a tour the user waved away on step 1
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the nudge congratulates nobody when the tour never appeared
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the nudge still offers the nudge after a tour a lost context ended
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the nudge still offers the nudge after a tour a missing target tore down
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the nudge still offers the nudge after a tour the paywall parked
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the nudge still offers the nudge after a tour the user walked to the end
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the nudge still offers the nudge after a tour the user waved away on step 1
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the nudge stops offering the nudge once it is waved away
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the nudge takes an armed nudge off the screen when a second tour starts
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the paywall does not end a running tour when funds run out mid-step
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the paywall does not walk the tour on for a run it just refused
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the paywall keeps parking after the step renames its copy
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the paywall leaves the Run button alone on a step the user can walk past
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the paywall lets a funded run through untouched
+src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts :: useFirstRunTourController the paywall parks the tour on a Run click it cannot fund
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls clears the warning icon when missing media in desktop are resolved
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls clears the warning icon when missing models in mobile are resolved
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls clears the warning icon when missing nodes in desktop are resolved
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls does not show the warning when the error copy is empty
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls does not show the workflow error warning in desktop controls without an active subscription
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls does not show the workflow error warning in desktop controls without graph errors
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls does not show the workflow error warning in mobile controls without an active subscription
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls does not show the workflow error warning in mobile controls without graph errors
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls keeps the run button instead of the subscribe prompt in desktop controls off Cloud
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls keeps the run button instead of the subscribe prompt in mobile controls off Cloud
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls renders Run as the inverted button in desktop controls
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls renders Run as the inverted button in mobile controls
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls replaces the run button with the subscribe prompt in desktop controls on Cloud
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls replaces the run button with the subscribe prompt in mobile controls on Cloud
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls reports finalizing once a download completes, with Run still blocked
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls shows a selected widget value on hover inside the App controls
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls shows a workflow error warning in desktop controls
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls shows a workflow error warning in mobile controls
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls shows an indeterminate bar when a download reports no progress
+src/renderer/extensions/linearMode/LinearControls.test.ts :: LinearControls shows required template input progress and blocks Run until graph hydration
+src/renderer/extensions/propertiesPanel/parameters/SectionWidgets.test.ts :: SectionWidgets tracks and locates the node when the Locate button is clicked
+src/renderer/extensions/propertiesPanel/parameters/SectionWidgets.test.ts :: SectionWidgets tracks and resets all widgets when the Reset all button is clicked
+src/renderer/extensions/propertiesPanel/parameters/WidgetActions.test.ts :: WidgetActions tracks widget favorite toggled with is_favorited false when unfavoriting
+src/renderer/extensions/propertiesPanel/parameters/WidgetActions.test.ts :: WidgetActions tracks widget favorite toggled with is_favorited true when favoriting
+src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis asks for a reload instead of the Build once the deployment runs a newer release
+src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis keeps the general setup line beside the offer when other setup is also missing
+src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis names the Build in the summary as its owner wrote it
+src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis names the deployment in the summary when its Build has no name
+src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis on Comfy Cloud, the summary offers a custom deployment for custom nodes Cloud lacks
+src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis on a deployment, the summary sends a missing model to the Build: true
+src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis opens cloud deployment from a reported out-of-memory issue
+src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis puts Ask agent beside Set up a Custom Build, leaving the title and description full width
+src/renderer/extensions/textEditor/promptEditorExperimentStore.test.ts :: (file)
+src/renderer/extensions/textEditor/promptPanel/PromptPanel.test.ts :: (file)
+src/renderer/extensions/textEditor/promptPanelStore.test.ts :: usePromptPanelStore opens the prompt view in the right side panel and reports the open
+src/renderer/extensions/textEditor/promptPanelStore.test.ts :: usePromptPanelStore reports edits and node switches when the session ends
+src/renderer/extensions/textEditor/textEditorDialog.test.ts :: (file)
+src/renderer/extensions/vueNodes/VideoPreview.test.ts :: VideoPreview load failure telemetry reports a failed video load once, attributed to the Vue node preview
+src/renderer/extensions/vueNodes/VideoPreview.test.ts :: VideoPreview load failure telemetry reports the media error code from the video element
+src/renderer/extensions/vueNodes/VideoPreview.test.ts :: VideoPreview stalled load brings the loader down and reports a stall when neither loadeddata nor error arrives
+src/renderer/extensions/vueNodes/VideoPreview.test.ts :: VideoPreview stalled load does not report a load that completes before the timeout
+src/renderer/extensions/vueNodes/VideoPreview.test.ts :: VideoPreview stalled load does not report the same load again when it errors after a stall
+src/renderer/extensions/vueNodes/VideoPreview.test.ts :: VideoPreview stalled load gives a newly selected video its own full timeout
+src/renderer/extensions/vueNodes/VideoPreview.test.ts :: VideoPreview stalled load reports an error from a recreated element for the same URL after a stall
+src/renderer/extensions/vueNodes/VideoPreview.test.ts :: VideoPreview stalled load reveals without reporting when the browser stopped after metadata
+src/renderer/extensions/vueNodes/components/ImagePreview.test.ts :: ImagePreview hides mask and download buttons when image fails to load
+src/renderer/extensions/vueNodes/widgets/components/WidgetTextarea.test.ts :: (file)
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library copies a library change to every promoted loader in one pass over the graph
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library drops a deleted model from the dropdown once the deletion succeeds
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library follows the flag when it flips while the page is open
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library holds the missing-model check until the library answers
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library keeps a loader deleted and added back in step with the library when an upload into its folder completes
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library keeps a loader deleted and added back in step with the library when the workspace changes
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library keeps a loader promoted out of a subgraph in step with the library
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library keeps the Release models and reports when the library cannot be read
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library leaves the dropdown as the Release lists it and asks for no library while the flag is off
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library lets the newest read of the library win when an older one answers last
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library lists the Release models first, then library models not already listed
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library names no library folder when the page booted without a deployment
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library offers no library model the Build's model rules block
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library offers only the library models a deployment can download: a bare .safetensors file name
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library reads nothing from the network when a dropdown or the missing-model check only looks
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library reads the library again when a model upload into its folder completes
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library reads the library again when an import finishes at once because the import task is already complete (20…
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library reads the library again when an import finishes at once because the model is already in storage (200)
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library reads the library again when the Release options are refreshed
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library settles a missing-model wait when an upload reads the folder again while the first read never answers
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library settles a missing-model wait when the flag turns off while the first read never answers
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library settles a missing-model wait when the member signs out while the first read never answers
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library settles a missing-model wait when the workspace changes while the first read never answers
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library shows the new workspace library, never the previous one, after a workspace change
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library stops reading the library for a loader once its node is deleted
+src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts :: model widgets on a deployment the workspace library stops reading the library for a loader once its widget is removed
+src/scripts/api.freeMemory.test.ts :: api.freeMemory toast server rejects the request
+src/services/dialogService.errorCatalog.test.ts :: legacy error dialog catalog identifies the failed runtime node 0 before opening its report
+src/services/dialogService.errorCatalog.test.ts :: legacy error dialog catalog identifies the failed runtime node 12:3 before opening its report
+src/services/dialogService.errorCatalog.test.ts :: legacy error dialog catalog identifies the failed runtime node 7 before opening its report
+src/services/dialogService.errorCatalog.test.ts :: legacy error dialog catalog keeps a prompt message when its embedded node collection is unreadable
+src/services/dialogService.errorCatalog.test.ts :: legacy error dialog catalog keeps usable node errors and original diagnostics from HTTP
+src/services/dialogService.errorCatalog.test.ts :: legacy error dialog catalog keeps usable node errors and original diagnostics from embedded
+src/services/dialogService.errorCatalog.test.ts :: legacy error dialog catalog preserves original errors in reports and issue searches
+src/services/dialogService.errorCatalog.test.ts :: legacy error dialog for a run Cloud refused with a served reason explains manual_block with the new billing UX on
+src/services/dialogService.errorCatalog.test.ts :: legacy error dialog for a run Cloud refused with a served reason explains project_cap_exceeded with the new billing UX on
+src/services/dialogService.errorCatalog.test.ts :: legacy error dialog for a run Cloud refused with a served reason explains user_cap_exceeded with the new billing UX on
+src/services/dialogService.errorCatalog.test.ts :: legacy error dialog for a run Cloud refused with a served reason explains workspace_cap_exceeded with the new billing UX on
+src/services/dialogService.errorCatalog.test.ts :: legacy error dialog for a run Cloud refused with a served reason names the hard cap and its reset date from the full refusal
+src/stores/executionStore.test.ts :: useExecutionStore - WebSocket event handlers execution_success attributes shared workflow run to queue-time mode, not completion-time mode
+src/stores/executionStore.test.ts :: useExecutionStore - WebSocket event handlers execution_success attributes shared workflow run to the passed mode, not the workflow current mode
+src/stores/executionStore.test.ts :: useExecutionStore - WebSocket event handlers execution_success does not track success for jobs this client did not queue
+src/stores/executionStore.test.ts :: useExecutionStore - WebSocket event handlers execution_success tracks shared workflow run from the success event job
+src/stores/executionStore.test.ts :: useExecutionStore - WebSocket event handlers execution_success tracks shared workflow run when the queued workflow has share attribution
+src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus clears running when an account precondition error ends the run
+src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus flushes terminal completed when WS finishes before storeJob
+src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus flushes terminal failed when WS errors before storeJob
+src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus keeps timing metadata until success after executing clears
+src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus sets running on execution_start when storeJob already ran
+src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus tracks a workflow outcome only once for duplicate terminal events
+src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus tracks an interrupted execution without showing a failed badge
+src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus tracks completion with the workflow context captured for the job
+src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus tracks every stage when execution succeeds
+src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus tracks service-level failures without writing failed
+src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus tracks the execution stage when execution fails
+src/stores/modelStore.test.ts :: useModelStore model-type capability change rebuilds again when the capability rolls back
+src/stores/modelStore.test.ts :: useModelStore model-type capability change rebuilds the library when the capability turns on
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry a write the sign-in check refused does not send a POST again when the 503 asks for a Retry-After past the cap
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry a write the sign-in check refused does not send a POST again when the 503 has a body that is not JSON
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry a write the sign-in check refused does not send a POST again when the 503 has no Retry-After
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry a write the sign-in check refused does not send a POST again when the 503 names another service
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry a write the sign-in check refused records one send and the first 503 when its timeout signal fires during the wait
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry a write the sign-in check refused records the write it sent twice
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry a write the sign-in check refused rejects with the first 503 and records one send when the wait spends the timeout
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry a write the sign-in check refused sends a write that succeeds once, with no telemetry
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry status retry telemetry records a request that got a non-retryable error after a retry
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry status retry telemetry records a request that recovered after a retry
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry status retry telemetry records a request that spent its attempts
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry status retry telemetry records a request whose own timeout signal fired while it waited to retry
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry status retry telemetry records a request whose wait would overrun its timeout
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry status retry telemetry records a retry that hit the request timeout
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry status retry telemetry records nothing for a read that opted out of the status retry
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry status retry telemetry records nothing for a request that never saw a retryable status
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry status retry telemetry records nothing when a retry ends in a browser abort
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry status retry telemetry records nothing when a retry ends in a cancellation error
+src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry status retry telemetry still returns the response when recording throws
+tools/oxlint-plugins/browserNetworkIsolation.test.ts :: browser network isolation lint rules allows the policy boundary to import Playwright and continue requests
+tools/repo-checks/vitestGuards.test.ts :: Vitest isolation guards loads the timer guard everywhere except the known exceptions

@@ -1,0 +1,4 @@
+import { ref } from 'vue'
+import { defineStore } from 'pinia'
+
+export const usePlatformFrameStore = defineStore('platformFrame', () => ({ session: ref<any>(null), contentHeight: ref<null | number>(null), isLimitShown: ref<boolean>(false), isSignedOut: ref<boolean>(false), isUnanswered: ref<boolean>(false), build: ref<any>(null), parkedBuilds: ref<any[]>([]), isHidden: ref<boolean>(false), followsBuild: ref<boolean>(false), isShown: ref<boolean>(false), dismiss: (..._aRest: any[]): any => undefined, open: (_a0?: any, _a1?: any, ..._aRest: any[]): any => false, isAvailable: (..._aRest: any[]): any => false, isResumable: (..._aRest: any[]): any => false, resume: (..._aRest: any[]): any => false, followListed: (..._aRest: any[]): any => false, attach: (_a0?: any, ..._aRest: any[]): any => undefined, reveal: (..._aRest: any[]): any => undefined, close: (..._aRest: any[]): any => undefined }))

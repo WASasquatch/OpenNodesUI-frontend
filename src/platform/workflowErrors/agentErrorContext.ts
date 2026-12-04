@@ -1,0 +1,1 @@
+export type AgentErrorContext = { scope?: any; count?: any; problems?: any; label?: any; severity?: any; workflowName?: any; workflowPath?: any; packId?: any; reason?: any; entryPoint?: any; prefersAlternative?: any; [key: string]: any }

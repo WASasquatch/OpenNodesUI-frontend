@@ -1,0 +1,4 @@
+import { ref } from 'vue'
+import { defineStore } from 'pinia'
+
+export const usePartnerNodeGovernanceStore = defineStore('partnerNodeGovernance', () => ({ status: ref<"error" | "loading" | "inactive" | "unconfigured" | "configured" | "ineligible">('inactive'), error: ref<any>(null), providers: ref<any[]>([]), policy: ref<any>(null), isSaving: ref<boolean>(false), governedWorkspaceId: ref<null | string>(null), isProviderEnabled: (_a0?: any, ..._aRest: any[]): any => false, loadPolicy: async (..._aRest: any[]): Promise<any> => undefined, setProviderEnabled: async (_a0?: any, _a1?: any, ..._aRest: any[]): Promise<any> => undefined, setProvidersEnabled: async (_a0?: any, _a1?: any, ..._aRest: any[]): Promise<any> => undefined, setAllProvidersEnabled: async (_a0?: any, ..._aRest: any[]): Promise<any> => undefined, setEnforcementEnabled: async (_a0?: any, ..._aRest: any[]): Promise<any> => undefined }))

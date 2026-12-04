@@ -1,0 +1,1 @@
+export const getShellLayoutSnapshot = (_a0?: any, ..._aRest: any[]) => ({ view_mode: "graph" as any, is_app_mode: false as any, dock_state: "floating" as any, actionbar_position: '' as any, active_sidebar_tab: null as any, right_side_panel_open: false as any, bottom_panel_open: false as any, open_workflow_tabs: 0 as any })

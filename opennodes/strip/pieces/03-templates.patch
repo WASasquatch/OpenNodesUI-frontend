@@ -1,0 +1,91 @@
+diff --git a/src/platform/workflow/templates/components/TemplateFilterControls.vue b/src/platform/workflow/templates/components/TemplateFilterControls.vue
+index 247ae9d88b..86871b8331 100644
+--- a/src/platform/workflow/templates/components/TemplateFilterControls.vue
++++ b/src/platform/workflow/templates/components/TemplateFilterControls.vue
+@@ -24,18 +24,6 @@
+     actions-placement="footer"
+   />
+ 
+-  <AppMultiSelect
+-    v-model="selectedRunsOn"
+-    size="md"
+-    :class="triggerClass"
+-    :label="runsOnFilterLabel"
+-    :options="runsOnOptions"
+-    :show-search-box="true"
+-    :show-selected-count="true"
+-    :show-clear-button="true"
+-    actions-placement="footer"
+-  />
+-
+   <AppSingleSelect
+     v-model="sortSelection"
+     size="md"
+@@ -58,11 +46,9 @@ import type { TemplateSortMode } from '@/platform/workflow/templates/composables
+ const {
+   modelOptions,
+   useCaseOptions,
+-  runsOnOptions,
+   sortOptions,
+   modelFilterLabel,
+   useCaseFilterLabel,
+-  runsOnFilterLabel,
+   triggerClass = ''
+ } = defineProps<{
+   modelOptions: SelectOption[]
+@@ -81,7 +67,7 @@ const selectedModels = defineModel<SelectOption[]>('selectedModels', {
+ const selectedUseCases = defineModel<SelectOption[]>('selectedUseCases', {
+   required: true
+ })
+-const selectedRunsOn = defineModel<SelectOption[]>('selectedRunsOn', {
++defineModel<SelectOption[]>('selectedRunsOn', {
+   required: true
+ })
+ const sortSelection = defineModel<TemplateSortMode>('sortSelection', {
+diff --git a/src/platform/workflow/templates/repositories/workflowTemplatesStore.ts b/src/platform/workflow/templates/repositories/workflowTemplatesStore.ts
+index 599fd28616..b048ca5bc2 100644
+--- a/src/platform/workflow/templates/repositories/workflowTemplatesStore.ts
++++ b/src/platform/workflow/templates/repositories/workflowTemplatesStore.ts
+@@ -236,6 +236,7 @@ export const useWorkflowTemplatesStore = defineStore(
+       // Process core templates
+       coreTemplates.value.forEach((category) => {
+         category.templates.forEach((template) => {
++          if ((template as { openSource?: boolean }).openSource === false) return
+           const enhancedTemplate: EnhancedTemplate = {
+             ...template,
+             sourceModule: category.moduleName,
+@@ -312,11 +313,6 @@ export const useWorkflowTemplatesStore = defineStore(
+         return enhancedTemplates.value
+       }
+ 
+-      if (categoryId === 'partner-nodes') {
+-        // Filter for templates where OpenSource === false
+-        return enhancedTemplates.value.filter((t) => t.isPartnerNode)
+-      }
+-
+       // Handle extension-specific filters
+       if (categoryId.startsWith('extension-')) {
+         const moduleName = categoryId.replace('extension-', '')
+@@ -458,22 +454,6 @@ export const useWorkflowTemplatesStore = defineStore(
+         }
+       })
+ 
+-      // 3.5. Partner Nodes - virtual category for OpenSource === false templates
+-      const partnerNodeCount = enhancedTemplates.value.filter(
+-        (t) => t.isPartnerNode
+-      ).length
+-
+-      if (partnerNodeCount > 0) {
+-        items.push({
+-          id: 'partner-nodes',
+-          label: st(
+-            'templateWorkflows.category.Partner Nodes',
+-            'Partner Nodes'
+-          ),
+-          icon: 'icon-[lucide--handshake]'
+-        })
+-      }
+-
+       // 4. Extensions - always last
+       const extensionCounts = enhancedTemplates.value.filter(
+         (t) => t.sourceModule !== 'default'

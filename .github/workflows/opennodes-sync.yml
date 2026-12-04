@@ -1,0 +1,68 @@
+name: "Sync with the ComfyUI frontend"
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Upstream branch, tag or commit"
+        required: false
+        default: "upstream/main"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: ComfyUI, for the partner node list
+        run: git clone --depth 1 https://github.com/comfyanonymous/ComfyUI.git "$RUNNER_TEMP/comfyui"
+
+      - name: Sync
+        env:
+          BACKEND_DIR: ${{ runner.temp }}/comfyui
+          LOG_DIR: ${{ runner.temp }}/logs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash opennodes/strip/sync.sh commit "${{ inputs.ref || 'upstream/main' }}" 2>&1 | tee "$RUNNER_TEMP/sync.txt"
+
+      - name: Push
+        run: git push origin main
+
+      - name: Report a failed sync
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "The scheduled sync with ComfyUI_frontend stopped. Nothing was pushed."
+            echo
+            echo '```'
+            tail -c 60000 "$RUNNER_TEMP/sync.txt" 2>/dev/null
+            echo '```'
+          } > "$RUNNER_TEMP/issue.md"
+          gh issue create --title "Upstream sync failed" --body-file "$RUNNER_TEMP/issue.md"

@@ -1,0 +1,4 @@
+import { defineStore } from 'pinia'
+
+export const deploymentDownloads = (_a0?: any, _a1?: any, ..._aRest: any[]): any => false
+export const useDeploymentLibraryModelsStore = defineStore('deploymentLibraryModels', () => ({ refresh: (_a0?: any, ..._aRest: any[]): any => undefined, folderFor: (_a0?: any, _a1?: any, ..._aRest: any[]): any => undefined, watchFolder: (_a0?: any, _a1?: (...a: any[]) => any, ..._aRest: any[]): any => (..._aRest: any[]): any => undefined, namesIn: (_a0?: any, ..._aRest: any[]): any[] => [] as any[], blockedIn: (_a0?: any, ..._aRest: any[]): any[] => [] as any[], statusOf: (_a0?: any, ..._aRest: any[]): any => "error", hasLoaded: (_a0?: any, ..._aRest: any[]): any => false, waitForSettled: async (_a0?: any, ..._aRest: any[]): Promise<any> => undefined, refreshLoaded: (..._aRest: any[]): any => undefined }))

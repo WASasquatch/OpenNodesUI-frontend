@@ -1,0 +1,414 @@
+{
+  "upstream": "upstream/main",
+  "values": {
+    "src/stores/authStore.ts": {
+      "useAuthStore.isInitialized": "true"
+    },
+    "packages/account-core/src/core/requestAuth.ts": {
+      "type RequestAuthorizer": "(...args: any[]) => Promise<{ headers: Record<string, string>; credentials?: RequestCredentials }>"
+    },
+    "packages/telemetry/src/reportError.ts": {
+      "reportError": "(...args: any[]) => console.error(args[0])"
+    },
+    "packages/telemetry/src/redactTelemetryUrls.ts": {
+      "redactTelemetryUrls": "(...args: any[]) => args[0]",
+      "redactTelemetryError": "(...args: any[]) => args[0] instanceof Error ? args[0] : new Error(String(args[0]))"
+    },
+    "src/platform/auth/unified/remintRetry.ts": {
+      "fetchWithUnifiedRemint": "(...args: any[]) => fetch(args[0], args[1])"
+    },
+    "src/platform/auth/session/cloudIdentityBoot.ts": {
+      "cloudSignIn": "async (..._args: any[]): Promise<any> => 'signed_out'"
+    },
+    "src/platform/workflowErrors/errorCatalog/accountPreconditionRouting.ts": {
+      "withRefusalReason": "(...args: any[]) => args[0]"
+    },
+    "src/platform/links/productLink.ts": {
+      "productLink": "(...args: any[]) => args[0]"
+    },
+    "src/platform/surveys/appModeFeedback.ts": {
+      "APP_MODE_FEEDBACK_FORM_URL": "''",
+      "APP_MODE_FEEDBACK_TYPEFORM_ID": "''"
+    }
+  },
+  "dependencies": {
+    "@comfyorg/account-ui": null,
+    "@comfyorg/billing-contract": null,
+    "@comfyorg/billing-core": null,
+    "@customerio/cdp-analytics-browser": null,
+    "@datadog/browser-rum": null,
+    "@sentry/vite-plugin": "opennodes/shims/sentry-vite-plugin",
+    "@sentry/vue": "opennodes/shims/sentry-vue",
+    "@stripe/stripe-js": null,
+    "firebase": null,
+    "mixpanel-browser": null,
+    "posthog-js": null,
+    "@comfyorg/ci": null
+  },
+  "bundle": {
+    "hosts": "(sentry\\.io|mixpanel\\.com|posthog\\.com|datadoghq\\.com|typeform\\.com|firebaseapp\\.com|firebaseio\\.com|identitytoolkit|securetoken\\.googleapis|js\\.stripe\\.com|challenges\\.cloudflare\\.com|customer\\.io)",
+    "chunks": [
+      "vendor-sentry",
+      "firebase"
+    ],
+    "words": [
+      "mixpanel",
+      "posthog",
+      "datadog"
+    ],
+    "remaining": [
+      "api.comfy.org",
+      "cloud.comfy.org",
+      "Comfy Cloud",
+      "Partner Node",
+      "Sign in",
+      "credits",
+      "Subscribe",
+      "Comfy Agent"
+    ]
+  },
+  "locales": {
+    "words": "Comfy Cloud|\\bcloud\\b|credits?\\b|subscri|Comfy Agent|\\bagents?\\b|partner|sign[ -]?(in|up|out)|log[ -]?(in|out)|workspace|billing|payment|invoice|\\bplan\\b|api key|api node|pricing|deploy|comfy\\.org|account",
+    "nodes": "api-nodes.txt"
+  },
+  "pieces": [
+    "01-brand.patch",
+    "02-settings.patch",
+    "03-templates.patch",
+    "04-help.patch",
+    "05-registry.patch",
+    "06-links.patch",
+    "07-theme.patch",
+    "08-names.patch",
+    "09-ignore.patch"
+  ],
+  "names": {
+    "locales": "src/locales",
+    "rules": [
+      {
+        "from": "ComfyUI",
+        "to": "OpenNodes UI",
+        "keys": {
+          "main.json": [
+            [
+              "menuLabels",
+              "About ComfyUI"
+            ]
+          ],
+          "commands.json": [
+            [
+              "Comfy_Help_AboutComfyUI",
+              "label"
+            ]
+          ]
+        }
+      },
+      {
+        "from": "Comfy-Org",
+        "to": "Open Nodes",
+        "keys": {
+          "main.json": [
+            [
+              "menuLabels",
+              "Comfy-Org Discord"
+            ]
+          ]
+        }
+      },
+      {
+        "set": "Open the Open Nodes Discord",
+        "keys": {
+          "commands.json": [
+            [
+              "Comfy_Help_OpenComfyOrgDiscord",
+              "label"
+            ]
+          ]
+        }
+      },
+      {
+        "set": "OpenNodes UI",
+        "keys": {
+          "main.json": [
+            [
+              "menuLabels",
+              "ComfyUI Issues"
+            ]
+          ]
+        }
+      },
+      {
+        "set": "Open the OpenNodes UI repository",
+        "keys": {
+          "commands.json": [
+            [
+              "Comfy_Help_OpenComfyUIIssues",
+              "label"
+            ]
+          ]
+        }
+      },
+      {
+        "from": "ComfyUI",
+        "to": "OpenNodes UI",
+        "everywhere": "(?<![\\w./\\\\-])ComfyUI(?![\\w/\\\\-])",
+        "keep": {
+          "main.json": [
+            [
+              "menuLabels",
+              "ComfyUI Docs"
+            ],
+            [
+              "menuLabels",
+              "ComfyUI Forum"
+            ],
+            [
+              "templateWorkflows",
+              "category",
+              "ComfyUI Examples"
+            ],
+            [
+              "loadWorkflowWarning",
+              "newerVersionRequired"
+            ],
+            [
+              "loadWorkflowWarning",
+              "newerVersionRequiredGeneric"
+            ],
+            [
+              "manager",
+              "conflicts",
+              "conflictMessages",
+              "comfyui_version"
+            ],
+            [
+              "g",
+              "systemStatsComfyUIVersion"
+            ],
+            [
+              "shareWorkflow",
+              "comfyHubDescription"
+            ],
+            [
+              "manager",
+              "conflicts",
+              "description"
+            ]
+          ],
+          "commands.json": [
+            [
+              "Comfy_Help_OpenComfyUIDocs",
+              "label"
+            ],
+            [
+              "Comfy_Help_OpenComfyUIForum",
+              "label"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "delete": [
+    "CODEOWNERS",
+    ".github",
+    "apps",
+    "public/oauth",
+    "public/assets/favicon.ico",
+    "public/assets/images/favicon_progress_16x16",
+    "public/assets/images/comfy-icon-192.png",
+    "public/assets/images/comfy-icon-512.png",
+    "public/assets/images/og-image.png",
+    "public/assets/images/comfy-cloud-logo.svg",
+    "public/assets/images/cloud-subscription.webm",
+    "public/assets/images/partner-nodes-signin.webp",
+    "packages/account-core",
+    "packages/account-ui",
+    "packages/billing-contract",
+    "packages/billing-core",
+    "packages/telemetry",
+    "packages/api-client/src/statusRetryTelemetry.ts",
+    "packages/design-system/src/components/badge/CreditBadge.vue",
+    "src/platform/account",
+    "src/platform/auth",
+    "src/platform/billing",
+    "src/platform/cloud",
+    "src/platform/openOnCloud",
+    "src/platform/remoteConfig",
+    "src/platform/secrets",
+    "src/platform/skills",
+    "src/platform/surveys",
+    "src/platform/telemetry",
+    "src/platform/workspace",
+    "src/platform/links/productLink.ts",
+    "src/platform/workflow/deploy",
+    "src/platform/workflow/sharing",
+    "src/platform/workflow/templates/stores/partnerNodesEducationStore.ts",
+    "src/platform/customNodes/manager/components/survey",
+    "src/platform/customNodes/manager/composables/dialogs/useManagerSurveyDialog.ts",
+    "src/platform/settings/components/SettingsWorkspaceHeader.vue",
+    "src/platform/updates/common/releaseService.ts",
+    "src/platform/updates/common/releaseStore.ts",
+    "src/platform/updates/components/ReleaseNotificationToast.vue",
+    "src/platform/updates/components/WhatsNewPopup.vue",
+    "src/platform/workflowErrors/agentEntryPoint.ts",
+    "src/platform/workflowErrors/agentErrorContext.ts",
+    "src/platform/workflowErrors/askAgentPort.ts",
+    "src/platform/workflowErrors/errorCatalog/accountPreconditionRouting.ts",
+    "src/platform/workflowErrors/panel/DeploymentBuildActions.vue",
+    "src/platform/workflowErrors/panel/buildAgentErrorContext.ts",
+    "src/workbench/extensions/agent",
+    "src/components/CloudButton.vue",
+    "src/components/actionbar/ComfyRunButton/CloudRunButtonWrapper.vue",
+    "src/components/actionbar/PartnerNodesEducationCard.vue",
+    "src/components/actionbar/PartnerNodesRunCaption.vue",
+    "src/components/dialog/content/ApiNodesSignInContent.vue",
+    "src/components/dialog/content/SignInContent.vue",
+    "src/components/dialog/content/UpdatePasswordContent.vue",
+    "src/components/dialog/content/setting/UserPanel.vue",
+    "src/platform/assets/components/UploadModelUpgradeModal.vue",
+    "src/components/dialog/content/signin",
+    "src/components/node/NodePricingBadge.vue",
+    "src/platform/queue/components/job/jobFailureAgentContext.ts",
+    "src/components/searchbox/nodeSearchAgentContext.ts",
+    "src/components/searchbox/v2/NodeSearchAgentOption.vue",
+    "src/components/sidebar/SidebarLogoutIcon.vue",
+    "src/components/sidebar/tabs/SidebarAskAgentRow.vue",
+    "src/components/sidebar/tabs/modelLibrary/WorkspaceLibrarySection.vue",
+    "src/components/sidebar/tabs/modelLibrary/WorkspaceLibraryShelf.vue",
+    "src/components/sidebar/tabs/modelLibrary/modelSearchAgentContext.ts",
+    "src/components/sidebar/tabs/nodeLibrary/NodeLibraryAskAgentRow.vue",
+    "src/components/topbar/AgentEntryButton.vue",
+    "src/components/topbar/CurrentUserAvatar.vue",
+    "src/components/topbar/CurrentUserButton.vue",
+    "src/components/topbar/CurrentUserPopoverLegacy.vue",
+    "src/components/topbar/LoginButton.vue",
+    "src/composables/auth",
+    "src/composables/node/useNodePricing.ts",
+    "src/composables/node/usePartnerNodesInGraph.ts",
+    "src/composables/useAgentExtensionActions.ts",
+    "src/composables/useAgentExtensionNotices.ts",
+    "src/composables/useAgentSidebarTabs.ts",
+    "src/composables/useRunButtonTelemetry.ts",
+    "src/config/firebase.ts",
+    "src/config/turnstile.ts",
+    "src/extensions/core/agentPanel.ts",
+    "src/extensions/core/cloudBadges.ts",
+    "src/extensions/core/cloudFeedbackTopbarButton.ts",
+    "src/extensions/core/cloudRemoteConfig.ts",
+    "src/extensions/core/cloudSessionCookie.ts",
+    "src/lib/litegraph/src/utils/namedValuesShadowDiffTelemetry.ts",
+    "src/renderer/extensions/linearMode/PartnerNodeItem.vue",
+    "src/renderer/extensions/linearMode/PartnerNodesList.vue",
+    "src/renderer/extensions/propertiesPanel/propertiesPanelTabTelemetry.ts",
+    "src/schemas/signInSchema.ts",
+    "src/stores/apiKeyAuthStore.ts",
+    "src/utils/__tests__/stubAccountIdentityPort.ts",
+    "src/stores/authStore.ts",
+    "src/components/sidebar/ComfyMenuButton.test.ts",
+    "src/composables/node/useNodeImage.test.ts",
+    "src/composables/useReconnectingNotification.test.ts",
+    "src/platform/settings/components/SettingDialog.test.ts",
+    "src/platform/settings/components/SettingItem.test.ts",
+    "src/platform/workflow/templates/utils/templateDownloadAgent.test.ts",
+    "src/platform/workflowErrors/overlay/ErrorOverlay.test.ts",
+    "src/platform/workflowErrors/panel/useErrorGroups.test.ts",
+    "src/renderer/extensions/firstRunTour/nudge/FirstRunTourNudge.test.ts",
+    "tools/ci",
+    "tools/snapshot-updates",
+    "scripts/registry-census",
+    "scripts/release-sheriff",
+    ".claude",
+    ".agents",
+    ".amp",
+    ".mcp.json",
+    ".vscode",
+    ".coderabbit.yaml",
+    ".env_example",
+    ".husky/pre-push",
+    "comfyui_frontend_package",
+    "docs/release-process.md",
+    "docs/custom-node-regression-suite.md",
+    "docs/guidance/product-links.md",
+    "docs/guidance/design-standards.md",
+    "docs/tdd",
+    "docs/testing/agent-integration-development.md",
+    "docs/testing/cloud-billing-e2e.md",
+    "docs/testing/open-on-cloud-e2e.md",
+    "docs/testing/staging-smoke-gate.md",
+    "docs/testing/e2e-coverage-strategy.md",
+    "tools/ci-container/README.md",
+    "docs/adr/AGENT-ATTACHMENTS-0059-lift-embedded-workflows-in-the-composer.md",
+    "docs/adr/AGENT-BINDING-0035-document-identity-gates-persisted-workflow-tab-bindings.md",
+    "docs/adr/AGENT-COMPOSER-0040-independent-assets-and-prompt-references.md",
+    "docs/adr/AGENT-CONSENT-0045-desktop-introduction-response-is-not-consent.md",
+    "docs/adr/AGENT-CONTEXT-0028-separate-workflow-references-from-editor-tabs.md",
+    "docs/adr/AGENT-ERRORS-0059-error-reports-travel-as-files.md",
+    "docs/adr/AGENT-HISTORY-0038-wait-for-chat-and-workflow-readiness.md",
+    "docs/adr/AGENT-OBSERVABILITY-0034-frontend-journey-effect-contract.md",
+    "docs/adr/AGENT-QUEUE-0051-frontend-prompt-queue.md",
+    "docs/adr/AGENT-SELECTION-0040-composer-owns-node-references.md",
+    "docs/adr/AGENT-SESSION-0028-compose-turn-origin-and-account-generation.md",
+    "docs/adr/AGENT-SHORTCUTS-0050-reply-shortcuts-resolve-against-the-user-binding.md",
+    "docs/adr/AGENT-SKILLS-0041-keep-explicit-skill-identity-in-composer-state.md",
+    "docs/adr/AGENT-TARGET-0037-commit-workflow-target-on-send-or-node-reference.md",
+    "docs/adr/AGENT-VIEWPORT-0062-agent-batches-on-an-empty-canvas-are-framed-not-relocated.md",
+    "docs/adr/AUTH-BILLING-0014-billing-attempt-context-and-workspace-scope.md",
+    "docs/adr/AUTH-BILLING-0032-billing-stays-outside-the-account-package-in-v1.md",
+    "docs/adr/AUTH-CREDENTIALS-0011-cloud-credential-lifecycle-invariants.md",
+    "docs/adr/AUTH-IDENTITY-0028-account-package-firebase-entry-delivers-cloud-identity.md",
+    "docs/adr/AUTH-IDENTITY-0033-account-package-owns-identity-taken-at-construction.md",
+    "docs/adr/AUTH-LOCAL-0043-local-comfyui-signs-in-through-cloud-oauth.md",
+    "docs/adr/AUTH-SESSION-0037-shared-web-session-on-a-host-only-cookie.md",
+    "docs/adr/AUTH-WORKSPACE-0036-workspace-deep-link-contract.md",
+    "docs/adr/BILLING-0049-billing-and-workspace-ownership.md",
+    "docs/adr/BILLING-0064-manual-top-up-max-is-served-per-workspace.md",
+    "docs/adr/BILLING-CHECKOUT-0031-checkout-journey-instrumentation-contract.md",
+    "docs/adr/BILLING-WEB-0031-static-spa-boundary.md",
+    "docs/adr/BILLING-WEB-0038-checkout-only-hosts-own-plan-selection.md",
+    "docs/adr/CANVAS-INTERACTION-0035-agent-node-picking-policy.md",
+    "docs/adr/CI-CONTAINER-0041-recover-releases-from-published-digests.md",
+    "docs/adr/CI-PREREQUISITES-0038-gate-expensive-candidate-tests.md",
+    "docs/adr/CLOUD-HANDOFF-0053-desktop-workflows-cross-through-the-local-browser.md",
+    "docs/adr/CRDT-AUTHORITY-0035-human-canvas-authority-and-draft-reconciliation.md",
+    "docs/adr/CRDT-FOLLOWER-0025-in-app-agent-crdt-follower-and-distribution-resolved-boundaries.md",
+    "docs/adr/CRDT-FOLLOWER-0035-bounded-ack-timeout-retry-for-unacknowledged-doc-subscribe.md",
+    "docs/adr/CRDT-FOLLOWER-0052-the-workflow-document-owns-the-follower-session.md",
+    "docs/adr/CRDT-INPUTS-0030-preserve-named-input-targets.md",
+    "docs/adr/CRDT-PLACEMENT-0035-agent-inserted-nodes-land-near-existing-content.md",
+    "docs/adr/CRDT-RECONCILE-0035-local-only-state-survives-authoritative-reconcile.md",
+    "docs/adr/CRDT-RECOVERY-0029-lineage-gated-replay-for-sequence-gap-recovery.md",
+    "docs/adr/CRDT-REPLAY-0039-retain-exhausted-operations-for-same-page-replay.md",
+    "docs/adr/CRDT-STAMPS-0051-human-ops-stamp-above-what-they-have-received.md",
+    "docs/adr/CRDT-WRITE-0035-hold-pending-human-ops-across-tab-suspension.md",
+    "docs/adr/GRAPH-DOCUMENT-0024-graph-activation-and-document-objects-for-in-app-agent-targets.md",
+    "docs/adr/PACKAGES-ACCOUNT-UI-0034-payment-ui-belongs-to-the-shared-account-ui-package.md",
+    "docs/adr/RELEASES-0059-core-backports-follow-the-consumer-pin.md",
+    "docs/adr/RELEASES-0062-one-label-requests-core-backports.md",
+    "docs/adr/RELEASES-CHANGELOG-0012-cloud-release-notes-follow-the-comfyui-version.md",
+    "docs/adr/RELEASES-PACKAGES-0033-sdk-packages-release-through-version-bump-prs.md",
+    "docs/adr/TELEMETRY-ROUTING-0013-telemetry-routing-across-consumers.md",
+    "docs/adr/TELEMETRY-STARTUP-0030-production-startup-telemetry.md",
+    "docs/adr/TESTING-BILLING-0031-real-cloud-checkout-tests.md",
+    "docs/adr/TESTING-E2E-0027-coverage-measurement-and-test-selection.md",
+    "docs/adr/UPDATES-NOTIFICATIONS-0048-version-update-messages-are-gated-by-capability-not-distribution.md",
+    "docs/adr/WIDGET-SERIALIZATION-0047-agent-wire-widget-form-is-proven-not-derived.md",
+    "docs/adr/WORKFLOW-LINKS-0053-open-workflow-links-through-the-sidebar-file.md",
+    "docs/architecture/domains/records/account.domain.json",
+    "docs/architecture/domains/records/agent.domain.json",
+    "docs/architecture/domains/records/billing.domain.json",
+    "docs/architecture/domains/records/ci-automation.domain.json",
+    "docs/architecture/domains/records/release-notes.domain.json",
+    "docs/architecture/domains/records/secrets.domain.json",
+    "docs/architecture/domains/records/skill-packs.domain.json",
+    "docs/architecture/domains/records/startup-tracing.domain.json",
+    "docs/architecture/domains/records/surveys.domain.json",
+    "docs/architecture/domains/records/telemetry.domain.json",
+    "docs/architecture/domains/records/workflow-deployment.domain.json",
+    "docs/architecture/domains/records/workflow-sharing.domain.json",
+    "docs/architecture/domains/records/workspace.domain.json"
+  ],
+  "keep": [
+    "src/platform/telemetry/redact.ts"
+  ]
+}
