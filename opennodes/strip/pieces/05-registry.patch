@@ -1,17 +1,18 @@
 diff --git a/src/App.vue b/src/App.vue
-index 7f8fcd072a..6369db2b9f 100644
+index d03c11a37d..3d1c108df2 100644
 --- a/src/App.vue
 +++ b/src/App.vue
-@@ -39,14 +39,12 @@ import {
+@@ -38,7 +38,6 @@ import {
    isAppChunkLoadFailure,
    parsePreloadError
  } from '@/utils/preloadErrorUtil'
 -import { useConflictDetection } from '@/platform/customNodes/manager/composables/useConflictDetection'
  
- registerExtensionDialogService(createExtensionDialogService())
  provide(AskAgentPortKey, createAskAgentPort())
  const workspaceStore = useWorkspaceStore()
- useApp().extensionManager = useWorkspaceStore()
+@@ -46,7 +45,6 @@ useApp().extensionManager = Object.assign(workspaceStore, {
+   dialog: markRaw(createExtensionDialogService())
+ })
  
 -const conflictDetection = useConflictDetection()
  useAgentExtensionNotices()

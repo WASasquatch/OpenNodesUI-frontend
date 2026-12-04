@@ -12,7 +12,7 @@ ComfyUI's frontend with sign-in, accounts, billing, telemetry, cloud and partner
 
 ![Licence](https://img.shields.io/badge/Licence-GPL--3.0-lightgrey) ![Status](https://img.shields.io/badge/Status-In_development-lightgrey) [![Discord](https://img.shields.io/badge/Discord-Open_Nodes-lightgrey?logo=discord&logoColor=white)](https://discord.gg/y7FRDaNNun)
 
-<sub>A modified version of the ComfyUI frontend, not affiliated with Comfy Org. See [NOTICE.md](NOTICE.md). **In development. There is no release yet.**</sub>
+<sub>A modified version of the ComfyUI frontend, not affiliated with Comfy Org. See [NOTICE.md](NOTICE.md). It ships inside each [OpenNodes UI release](https://github.com/WASasquatch/OpenNodesUI/releases/latest).</sub>
 
 </div>
 
