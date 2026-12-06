@@ -2,7 +2,7 @@ name: "Sync with the ComfyUI frontend"
 
 on:
   schedule:
-    - cron: "0 3 * * 1"
+    - cron: "17 2 * * *"
   workflow_dispatch:
     inputs:
       ref:
@@ -18,6 +18,10 @@ concurrency:
   group: sync
   cancel-in-progress: false
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -28,20 +32,39 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      - name: Anything new
+        id: need
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          head=$(git ls-remote https://github.com/Comfy-Org/ComfyUI_frontend.git refs/heads/main | cut -f1)
+          have=$(cat opennodes/strip/upstream.txt 2>/dev/null || true)
+          if [ "$EVENT" = schedule ] && [ -n "$head" ] && [ "$head" = "$have" ]; then
+            echo "ComfyUI_frontend ${head:0:9} is already on main"
+            echo "sync=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "sync=yes" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: pnpm/action-setup@v6
+        if: steps.need.outputs.sync == 'yes'
 
       - uses: actions/setup-node@v7
+        if: steps.need.outputs.sync == 'yes'
         with:
           node-version-file: package.json
 
       - uses: actions/setup-python@v7
+        if: steps.need.outputs.sync == 'yes'
         with:
           python-version: "3.12"
 
       - name: ComfyUI, for the partner node list
+        if: steps.need.outputs.sync == 'yes'
         run: git clone --depth 1 https://github.com/comfyanonymous/ComfyUI.git "$RUNNER_TEMP/comfyui"
 
       - name: Sync
+        if: steps.need.outputs.sync == 'yes'
         env:
           BACKEND_DIR: ${{ runner.temp }}/comfyui
           LOG_DIR: ${{ runner.temp }}/logs
@@ -51,7 +74,17 @@ jobs:
           bash opennodes/strip/sync.sh commit "${{ inputs.ref || 'upstream/main' }}" 2>&1 | tee "$RUNNER_TEMP/sync.txt"
 
       - name: Push
+        if: steps.need.outputs.sync == 'yes'
         run: git push origin main
+
+      - name: Close the failed sync issue
+        if: success() && steps.need.outputs.sync == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --state open --search 'in:title "Upstream sync failed"' --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Synced."
+          done
 
       - name: Report a failed sync
         if: failure()
@@ -59,10 +92,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           {
-            echo "The scheduled sync with ComfyUI_frontend stopped. Nothing was pushed."
+            echo "The sync with ComfyUI_frontend stopped. Nothing was pushed."
             echo
             echo '```'
             tail -c 60000 "$RUNNER_TEMP/sync.txt" 2>/dev/null
             echo '```'
           } > "$RUNNER_TEMP/issue.md"
-          gh issue create --title "Upstream sync failed" --body-file "$RUNNER_TEMP/issue.md"
+          open=$(gh issue list --state open --search 'in:title "Upstream sync failed"' --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file "$RUNNER_TEMP/issue.md"
+          else
+            gh issue create --title "Upstream sync failed" --body-file "$RUNNER_TEMP/issue.md"
+          fi

@@ -6,7 +6,7 @@ packages/account-core/src/sso.ts | readSsoError, ssoStartUrl | 1 importers: src/
 packages/api-client/src/statusRetryTelemetry.ts | abortEnd, clearStatusRetryBudget, endForStop, trackStatusRetry | 5 importers: packages/api-client/src/fetchWithRetry.test.ts packages/api-client/src/fetchWithRetry.ts src/scripts/api.fetchApi.test.ts src/utils/axiosRetryableStatus.test.ts
 packages/telemetry/src/index.ts | setTelemetryRegistry, useTelemetry (all) | 128 importers: packages/api-client/src/ComfyApi.ts packages/api-client/src/fetchWithRetry.test.ts packages/settings-core/src/settingStore.ts src/base/common/downloadUtil.test.ts
 packages/telemetry/src/redactTelemetryUrls.ts | redactTelemetryError, redactTelemetryUrls | 2 importers: src/extensions/core/load3d/components/modelThumbnail.ts src/platform/customNodes/customNodeScripts.ts
-packages/telemetry/src/reportError.ts | flushErrorReports, reportError (all) | 236 importers: packages/api-client/src/ComfyApi.clientId.test.ts packages/api-client/src/ComfyApi.ts packages/mask-editor/src/ui/components/ImageLayerSettingsPanel.test.ts packages/mask-editor/src/ui/components/ImageLayerSettingsPanel.vue
+packages/telemetry/src/reportError.ts | flushErrorReports, reportError (all) | 242 importers: packages/api-client/src/ComfyApi.clientId.test.ts packages/api-client/src/ComfyApi.ts packages/mask-editor/src/ui/components/ImageLayerSettingsPanel.test.ts packages/mask-editor/src/ui/components/ImageLayerSettingsPanel.vue
 packages/telemetry/src/types.ts | TelemetryEvents, normalizeExecutionTriggerSource | 32 importers: packages/settings-core/src/settingStore.ts src/base/common/downloadUtil.test.ts src/base/common/downloadUtil.ts src/components/helpcenter/HelpCenterMenuContent.test.ts
 src/components/CloudButton.vue | default | 1 importers: src/components/TopMenuSection.vue
 src/components/actionbar/ComfyRunButton/CloudRunButtonWrapper.vue |  (all) | 2 importers: src/components/actionbar/ComfyRunButton/ComfyRunButton.test.ts src/components/actionbar/ComfyRunButton/ComfyRunButton.vue
@@ -153,7 +153,7 @@ src/platform/workflow/sharing/utils/shareAuthAttribution.ts | preserveLoggedOutS
 src/platform/workflow/templates/stores/partnerNodesEducationStore.ts | usePartnerNodesEducationStore | 2 importers: src/platform/workflow/templates/composables/useTemplateWorkflows.test.ts src/platform/workflow/templates/composables/useTemplateWorkflows.ts
 src/platform/workflowErrors/agentEntryPoint.ts | buildEntryPointContext | 2 importers: src/platform/workflow/templates/components/WorkflowTemplateSelectorDialog.vue src/platform/workflow/templates/utils/templateDownloadAgent.ts
 src/platform/workflowErrors/agentErrorContext.ts |  | 2 importers: src/platform/queue/components/job/useAskAgentAboutJob.test.ts src/platform/workflow/templates/utils/templateDownloadAgent.ts
-src/platform/workflowErrors/askAgentPort.ts | AskAgentPortKey, useAskAgentPort (all) | 26 importers: src/App.askAgentPort.test.ts src/App.vue src/components/searchbox/NodeSearchBoxPopover.vue src/components/searchbox/v2/NodeSearchContent.test.ts
+src/platform/workflowErrors/askAgentPort.ts | AskAgentPortKey, useAskAgentPort (all) | 27 importers: src/App.askAgentPort.test.ts src/App.vue src/components/searchbox/NodeSearchBoxPopover.vue src/components/searchbox/v2/NodeSearchContent.test.ts
 src/platform/workflowErrors/errorCatalog/accountPreconditionRouting.ts | budgetCapRefusalMessage, isBudgetCheckUnavailable, ownerBudgetRefusal, promptErrorHasLockedCredits, promptErrorNeedsGoogleSignIn, promptRefusalMessageKey, promptRefusalPrecondition, resolveAccountPrecondition, retryAfterSeconds, servedRunRefusal, withRefusalReason | 6 importers: src/platform/queue/submission/queueSubmission.ts src/platform/workflowErrors/errorCatalog/errorMessageResolver.test.ts src/platform/workflowErrors/errorCatalog/promptErrorResolver.ts src/scripts/app.ts
 src/platform/workflowErrors/panel/DeploymentBuildActions.vue | default | 1 importers: src/platform/workflowErrors/panel/ErrorGroupList.vue
 src/platform/workflowErrors/panel/buildAgentErrorContext.ts | buildAllErrorContext, buildGroupErrorContext, buildMissingModelErrorContext, buildMissingPackErrorContext | 4 importers: src/platform/workflowErrors/missingModel/components/MissingModelRow.vue src/platform/workflowErrors/overlay/useErrorOverlayState.ts src/platform/workflowErrors/panel/ErrorGroupList.vue src/platform/workflowErrors/panel/MissingPackGroupRow.vue
@@ -162,6 +162,7 @@ src/platform/workspace/api/deploymentModelUploadApi.ts | deploymentModelUploadAp
 src/platform/workspace/api/workspaceApi.ts | workspaceApi (all) | 7 importers: src/composables/useCoreCommands.test.ts src/platform/customNodes/lateLoading/cpuServerStep.test.ts src/platform/customNodes/lateLoading/cpuServerStep.ts src/platform/customNodes/lateLoading/lateLoading.test.ts
 src/platform/workspace/api/workspaceApiAuth.ts | installWorkspaceApiAuth | 1 importers: src/main.ts
 src/platform/workspace/components/DeploymentSwitcher.vue | default | 1 importers: src/components/actionbar/ComfyActionbar.vue
+src/platform/workspace/components/DeploymentSwitcherRowFill.vue | default | 1 importers: src/platform/workflowErrors/panel/RunningBuildLink.vue
 src/platform/workspace/components/MissingNodeDeploymentOffer.vue | default | 1 importers: src/platform/workflowErrors/panel/MissingNodeCard.vue
 src/platform/workspace/composables/useCustomDeploymentSetup.ts | useCustomDeploymentSetup | 1 importers: src/platform/workflowErrors/panel/ErrorGroupList.vue
 src/platform/workspace/composables/useDeploymentCompatibility.ts | useDeploymentCompatibility | 1 importers: src/views/GraphView.vue
@@ -173,17 +174,23 @@ src/platform/workspace/composables/useUnreadyDeploymentRun.ts | useUnreadyDeploy
 src/platform/workspace/composables/useWorkspaceUI.ts | useWorkspaceUI (all) | 2 importers: src/platform/settings/composables/useSettingUI.test.ts src/platform/settings/composables/useSettingUI.ts
 src/platform/workspace/composables/useWorkspaceUrlLoader.ts | useWorkspaceUrlLoader (all) | 3 importers: src/composables/useUrlActionLoaders.test.ts src/composables/useUrlActionLoaders.ts src/platform/workflow/management/composables/useWorkflowLinkUrlLoader.test.ts
 src/platform/workspace/composables/waitForDeploymentPick.ts | couldBootOnDeployment, waitForDeploymentPick | 3 importers: src/components/graph/GraphCanvas.vue src/platform/customNodes/lateLoading/lateLoading.ts src/platform/workflowErrors/missingModel/releaseModelOptions.ts
+src/platform/workspace/issuesToastBuildOfferButton.ts | issuesToastBuildOfferButton | 1 importers: src/platform/workflowErrors/overlay/ErrorOverlayBuildOffer.vue
 src/platform/workspace/loadedRelease.ts | handledReleaseChange, loadedReleaseId | 1 importers: src/platform/queue/submission/queueSubmission.ts
+src/platform/workspace/notRunningDeploymentRun.ts | handledNotRunningDeployment | 1 importers: src/platform/queue/submission/queueSubmission.ts
 src/platform/workspace/noticeMissingNodes.ts | noticeMissingNodes (all) | 2 importers: src/views/GraphView.test.ts src/views/GraphView.vue
 src/platform/workspace/platformFrame/PlatformFrameHost.vue | default | 1 importers: src/views/GraphView.vue
+src/platform/workspace/platformFrame/customDeploymentTelemetry.ts | trackBuildOfferClicked | 1 importers: src/platform/workflowErrors/overlay/ErrorOverlayBuildOffer.vue
 src/platform/workspace/platformFrame/openCloudExtensions.ts | openCloudExtensions | 1 importers: src/components/TopMenuSection.vue
-src/platform/workspace/platformFrame/platformFrameBuild.ts | KEPT_BUILD_KEY | 1 importers: src/platform/workflow/persistence/base/storageIO.ts
-src/platform/workspace/platformFrame/platformFrameStore.ts | usePlatformFrameStore | 2 importers: src/platform/assets/components/UploadModelDestination.test.ts src/views/GraphView.vue
+src/platform/workspace/platformFrame/platformFrameBuild.ts | KEPT_BUILD_KEY, buildRowProgress, isInFlight, isStale | 4 importers: src/platform/workflow/persistence/base/storageIO.ts src/platform/workflowErrors/panel/RunningBuildLink.vue src/platform/workflowErrors/panel/useRunningBuild.ts src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts
+src/platform/workspace/platformFrame/platformFrameStore.ts | usePlatformFrameStore | 5 importers: src/platform/assets/components/UploadModelDestination.test.ts src/platform/workflowErrors/panel/RunningBuildLink.vue src/platform/workflowErrors/panel/useRunningBuild.ts src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts
 src/platform/workspace/platformFrame/useDeploymentModelsFrame.ts | useDeploymentModelsFrame (all) | 3 importers: src/components/sidebar/tabs/ModelLibrarySidebarTab.test.ts src/components/sidebar/tabs/ModelLibrarySidebarTab.vue src/platform/assets/components/UploadModelDialog.vue
+src/platform/workspace/platformFrame/watchBuildOfferShown.ts | watchBuildOfferShown | 1 importers: src/platform/workflowErrors/overlay/ErrorOverlayBuildOffer.vue
+src/platform/workspace/runNeedsCustomBuild.ts | heldForCustomBuild (all) | 2 importers: src/platform/queue/submission/queueSubmission.ts src/scripts/app.test.ts
 src/platform/workspace/stores/deploymentLibraryModelsStore.ts | deploymentDownloads, useDeploymentLibraryModelsStore | 4 importers: src/components/sidebar/tabs/ModelLibrarySidebarTab.vue src/platform/assets/stores/assetsStore.ts src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.ts
 src/platform/workspace/stores/deploymentPickStore.ts | useDeploymentPickStore | 24 importers: src/components/TopMenuSection.test.ts src/components/graph/GraphCanvas.test.ts src/components/sidebar/tabs/ModelLibrarySidebarTab.test.ts src/composables/useCoreCommands.test.ts
 src/platform/workspace/stores/partnerNodeGovernanceStore.ts | usePartnerNodeGovernanceStore | 2 importers: src/platform/settings/composables/useSettingUI.test.ts src/platform/settings/composables/useSettingUI.ts
 src/platform/workspace/stores/teamWorkspaceStore.ts | useTeamWorkspaceStore | 24 importers: src/components/sidebar/tabs/ModelLibrarySidebarTab.test.ts src/composables/useCoreCommands.test.ts src/composables/useUrlActionLoaders.test.ts src/composables/useUrlActionLoaders.ts
+src/platform/workspace/utils/platformLink.ts | platformLinkRel, platformSurfaceLink | 1 importers: src/platform/workflowErrors/panel/RunningBuildLink.vue
 src/platform/workspace/workspaceConstants.ts | WORKSPACE_STORAGE_KEYS | 2 importers: src/platform/workflow/persistence/base/storageKeys.ts src/platform/workflow/persistence/composables/useWorkflowPersistenceV2.test.ts
 src/renderer/extensions/linearMode/PartnerNodesList.vue | default | 1 importers: src/renderer/extensions/linearMode/LinearControls.vue
 src/renderer/extensions/propertiesPanel/propertiesPanelTabTelemetry.ts | trackPropertiesPanelTabOpened | 1 importers: src/renderer/extensions/propertiesPanel/PropertiesPanel.vue
@@ -204,3 +211,4 @@ Review:
 packages/account-core/src/sso.ts: ssoStartUrl returns string
 src/platform/auth/desktopHost/desktopHostSession.ts: desktopHostSessionRevision returns number
 src/platform/workflowErrors/errorCatalog/accountPreconditionRouting.ts: retryAfterSeconds returns number
+src/platform/workspace/utils/platformLink.ts: platformSurfaceLink returns string

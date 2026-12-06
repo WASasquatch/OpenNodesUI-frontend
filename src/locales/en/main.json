@@ -355,6 +355,7 @@
     "agentWorkingAndWorkflowRunning": "Agent is working and workflow is running",
     "agentFinishedUnseen": "Agent replied",
     "agentNeedsApproval": "Agent is waiting for your answer",
+    "agentEditNotSent": "Your edit has not reached the Agent yet",
     "job": "Job",
     "asset": "{count} asset | {count} assets",
     "untitled": "Untitled",
@@ -1195,6 +1196,7 @@
       "status": {
         "waitingForAnswer": "Agent is waiting for your answer",
         "runFailed": "Run failed",
+        "editNotSent": "Edit not sent to Agent yet",
         "agentWorking": "Agent working",
         "workflowRunning": "Workflow running",
         "agentReplied": "Agent replied",
@@ -1876,6 +1878,7 @@
     "DevMode": "Dev Mode",
     "LiteGraph": "Lite Graph",
     "Node Widget": "Node Widget",
+    "Combo Widget": "Combo Widget",
     "Node": "Node",
     "Extension": "Extension",
     "Canvas": "Canvas",
@@ -3435,6 +3438,58 @@
       }
     }
   },
+  "projects": {
+    "newProject": "Project",
+    "create": {
+      "title": "Create project",
+      "submit": "Create project",
+      "created": "Project created"
+    },
+    "edit": {
+      "title": "Edit project",
+      "submit": "Save",
+      "saved": "Project updated"
+    },
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Untitled",
+      "description": "Description",
+      "descriptionPlaceholder": "What is this project for?",
+      "members": "Members",
+      "runOn": "Run on",
+      "runOnOwn": "Own machines only"
+    },
+    "members": {
+      "searchPlaceholder": "Invite by email",
+      "owner": "Owner",
+      "noMatches": "No matching members",
+      "remove": "Remove {name}",
+      "roleFor": "Role for {name}",
+      "inviteRole": "Role for invited members",
+      "clearSearch": "Clear search",
+      "roles": {
+        "admin": "Project admin",
+        "editor": "Editor",
+        "viewer": "Viewer"
+      }
+    },
+    "limit": {
+      "title": "You've reached your project limit",
+      "notNow": "Not now"
+    },
+    "frozen": {
+      "title": "This project is read-only",
+      "message": "You can view your work, but editing and running are unavailable while this project is frozen.",
+      "workspaceTitle": "Projects are read-only"
+    },
+    "errors": {
+      "nameTaken": "A project with this name already exists. Choose another name.",
+      "invalidRequest": "Check the project details and try again.",
+      "plansUnavailable": "The plans could not be opened. Try again.",
+      "notFound": "This project can't be found. It may have been removed, or you may no longer have access.",
+      "unknown": "Something went wrong. Try again."
+    }
+  },
   "deploymentSwitcher": {
     "runOn": "Run on",
     "runningOn": "Running on",
@@ -3551,6 +3606,7 @@
     "precisionLimit": "Increment/decrement disabled: value exceeds JavaScript precision limit (±2^53)",
     "selectFolder": "Folder: {name}",
     "backFromFolder": "Back: {name}",
+    "goToFolder": "Go to folder: {name}",
     "lockFolder": "Lock folder: {name}",
     "unlockFolder": "Unlock folder: {name}",
     "folderLocked": "Locked to folder: {name}",
@@ -4383,6 +4439,7 @@
     "editBuildOnPlatform": "Edit build on Platform",
     "addMissingItems": "Add missing items to Build",
     "buildingVersion": "Building v{version}",
+    "deployingVersion": "Deploying v{version}",
     "openBuildsOnPlatform": "Open Builds on Platform",
     "addMissingModelsToBuild": "Add the missing models to the build",
     "severityCountsStatus": "{errors} blocking, {setup} setup required",
@@ -4481,6 +4538,7 @@
     "switchBuild": "Switch build",
     "switchBuildTo": "Switch to {build}",
     "createCustomBuild": "Create Custom Build",
+    "checkingBuilds": "Checking which builds can run this workflow",
     "missingNodesOnCloud": "Required custom nodes aren't supported on Cloud.",
     "missingNodes": "Some nodes are missing and need to be installed",
     "missingModels": "{count} required model is missing | {count} required models are missing",
@@ -5284,6 +5342,9 @@
     "dismiss": "Dismiss",
     "latest": "Latest",
     "scrollableTable": "Scrollable table",
+    "copyTable": "Copy table",
+    "expandTable": "Expand table",
+    "table": "Table",
     "copyUnavailable": "Only the current conversation can be copied in this version",
     "beta": "BETA",
     "takeTour": "Take the tour",
@@ -5555,6 +5616,8 @@
     "toolFailedSkill": "Failed to load {skill}",
     "toolLoadingSkill": "Loading {skill}",
     "toolDownloadingModel": "Downloading {file}",
+    "toolDownloadingModelPercent": "Downloading {file} ({percent}%)",
+    "toolDownloadingModelBytes": "Downloading {file} ({size})",
     "toolDownloadedModel": "Downloaded {file}",
     "toolFailedDownload": "Failed to download {file}",
     "toolSwitchedTabs": "Switched tabs",
@@ -5572,6 +5635,7 @@
     "workflowReferenceUnavailableReason": "This referenced workflow is no longer available or you do not have access to it.",
     "removeWorkflowReference": "Remove {name} reference",
     "targetNavigationUnavailable": "This workflow target is no longer available.",
+    "savedWorkflowNotReadyForSend": "OpenNodes UI couldn't identify this saved workflow. Try again in a moment.",
     "canvasNotReadyForSend": "This tab's canvas isn't ready yet, so your message wasn't sent. Try again in a moment.",
     "workflowSyncFailedTitle": "This workflow can't sync",
     "workflowSyncFailedDetail": "This workflow was created with an incompatible document version. Your canvas has been left unchanged.",

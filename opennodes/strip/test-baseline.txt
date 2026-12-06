@@ -468,6 +468,11 @@ src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: Er
 src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis on a deployment, the summary sends a missing model to the Build: true
 src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis opens cloud deployment from a reported out-of-memory issue
 src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis puts Ask agent beside Set up a Custom Build, leaving the title and description full width
+src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis while a first Custom Build runs from Comfy Cloud keeps the first build row once the editor parked that build
+src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis while a first Custom Build runs from Comfy Cloud shows no first build row for a build the editor adopted from the deployment list
+src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis while a first Custom Build runs from Comfy Cloud shows no first build row once the build finished
+src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis while a first Custom Build runs from Comfy Cloud shows the build progress and links to it on Platform in place of Set up a Custom Build
+src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis while a first Custom Build runs from Comfy Cloud shows the build progress once the new deployment is listed and the offer is gone
 src/renderer/extensions/textEditor/promptEditorExperimentStore.test.ts :: (file)
 src/renderer/extensions/textEditor/promptPanel/PromptPanel.test.ts :: (file)
 src/renderer/extensions/textEditor/promptPanelStore.test.ts :: usePromptPanelStore opens the prompt view in the right side panel and reports the open
@@ -536,8 +541,10 @@ src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus tracks a
 src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus tracks an interrupted execution without showing a failed badge
 src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus tracks completion with the workflow context captured for the job
 src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus tracks every stage when execution succeeds
+src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus tracks execution_error with the resolved catalog id
 src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus tracks service-level failures without writing failed
 src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus tracks the execution stage when execution fails
+src/stores/executionStore.test.ts :: useExecutionStore - workflowStatus tracks unmatched execution_error as execution_failed
 src/stores/modelStore.test.ts :: useModelStore model-type capability change rebuilds again when the capability rolls back
 src/stores/modelStore.test.ts :: useModelStore model-type capability change rebuilds the library when the capability turns on
 src/utils/axiosRetryableStatus.test.ts :: attachRetryableStatusRetry a write the sign-in check refused does not send a POST again when the 503 asks for a Retry-After past the cap
