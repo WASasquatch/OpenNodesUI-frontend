@@ -1,5 +1,5 @@
 diff --git a/src/platform/workflow/templates/components/TemplateFilterControls.vue b/src/platform/workflow/templates/components/TemplateFilterControls.vue
-index 247ae9d88b..86871b8331 100644
+index 4072b79a2a..728c5d033b 100644
 --- a/src/platform/workflow/templates/components/TemplateFilterControls.vue
 +++ b/src/platform/workflow/templates/components/TemplateFilterControls.vue
 @@ -24,18 +24,6 @@
@@ -21,7 +21,7 @@ index 247ae9d88b..86871b8331 100644
    <AppSingleSelect
      v-model="sortSelection"
      size="md"
-@@ -58,11 +46,9 @@ import type { TemplateSortMode } from '@/platform/workflow/templates/composables
+@@ -58,11 +46,9 @@ import type { TemplateSortMode } from '@comfyorg/shared-frontend-utils/templateF
  const {
    modelOptions,
    useCaseOptions,
@@ -42,11 +42,45 @@ index 247ae9d88b..86871b8331 100644
    required: true
  })
  const sortSelection = defineModel<TemplateSortMode>('sortSelection', {
+diff --git a/src/platform/workflow/templates/composables/useCatalogTemplateSource.ts b/src/platform/workflow/templates/composables/useCatalogTemplateSource.ts
+index df7d18ae25..a4e1b73001 100644
+--- a/src/platform/workflow/templates/composables/useCatalogTemplateSource.ts
++++ b/src/platform/workflow/templates/composables/useCatalogTemplateSource.ts
+@@ -9,7 +9,6 @@ import {
+   fetchCatalogTemplatePage
+ } from '@/platform/workflow/templates/repositories/catalogTemplateSource'
+ 
+-const CATALOG_TEMPLATES_FLAG = 'catalog_templates_enabled'
+ const RETRY_DELAYS_MS = [5_000, 15_000, 60_000, 120_000, 120_000]
+ const MAX_RETRIES_PER_SESSION = 5
+ const RETRY_TIMEOUT_MS = 30_000
+@@ -79,20 +78,7 @@ async function retryCatalog(): Promise<void> {
+ /** Follows the PostHog flag on Cloud. Start it before PostHog's first flag delivery. */
+ export async function watchCatalogTemplatesFlag(): Promise<void> {
+   if (!isCloud) return
+-  try {
+-    const { default: posthog } = await import('posthog-js')
+-    posthog.onFeatureFlags((_flags, _variants, context) => {
+-      if (context?.errorsLoading) return
+-      flagEnabled =
+-        posthog.isFeatureEnabled(CATALOG_TEMPLATES_FLAG, { fresh: true }) ===
+-        true
+-    })
+-  } catch (error) {
+-    reportError(error, {
+-      errorType: 'failure_watching_catalog_templates_flag',
+-      surface: 'platform'
+-    })
+-  }
++  flagEnabled = false
+ }
+ 
+ /** The template source for this page session: the first read fixes it, and an unknown flag means static. A catalog session that falls back retries the catalog and returns to it at the next safe point. */
 diff --git a/src/platform/workflow/templates/repositories/workflowTemplatesStore.ts b/src/platform/workflow/templates/repositories/workflowTemplatesStore.ts
-index 599fd28616..b048ca5bc2 100644
+index 99a25c2ca3..0e1e7b0913 100644
 --- a/src/platform/workflow/templates/repositories/workflowTemplatesStore.ts
 +++ b/src/platform/workflow/templates/repositories/workflowTemplatesStore.ts
-@@ -236,6 +236,7 @@ export const useWorkflowTemplatesStore = defineStore(
+@@ -371,6 +371,7 @@ export const useWorkflowTemplatesStore = defineStore(
        // Process core templates
        coreTemplates.value.forEach((category) => {
          category.templates.forEach((template) => {
@@ -54,38 +88,17 @@ index 599fd28616..b048ca5bc2 100644
            const enhancedTemplate: EnhancedTemplate = {
              ...template,
              sourceModule: category.moduleName,
-@@ -312,11 +313,6 @@ export const useWorkflowTemplatesStore = defineStore(
-         return enhancedTemplates.value
-       }
- 
--      if (categoryId === 'partner-nodes') {
--        // Filter for templates where OpenSource === false
--        return enhancedTemplates.value.filter((t) => t.isPartnerNode)
--      }
--
-       // Handle extension-specific filters
-       if (categoryId.startsWith('extension-')) {
-         const moduleName = categoryId.replace('extension-', '')
-@@ -458,22 +454,6 @@ export const useWorkflowTemplatesStore = defineStore(
+@@ -542,13 +543,6 @@ export const useWorkflowTemplatesStore = defineStore(
          }
        })
  
--      // 3.5. Partner Nodes - virtual category for OpenSource === false templates
 -      const partnerNodeCount = enhancedTemplates.value.filter(
 -        (t) => t.isPartnerNode
 -      ).length
 -
--      if (partnerNodeCount > 0) {
--        items.push({
--          id: 'partner-nodes',
--          label: st(
--            'templateWorkflows.category.Partner Nodes',
--            'Partner Nodes'
--          ),
--          icon: 'icon-[lucide--handshake]'
--        })
--      }
+-      const partnerNodesItem = virtualNavItem('partner-nodes')
+-      if (partnerNodeCount > 0 && partnerNodesItem) items.push(partnerNodesItem)
 -
-       // 4. Extensions - always last
-       const extensionCounts = enhancedTemplates.value.filter(
-         (t) => t.sourceModule !== 'default'
+       if (extensionNavGroup.value) items.push(extensionNavGroup.value)
+ 
+       return items

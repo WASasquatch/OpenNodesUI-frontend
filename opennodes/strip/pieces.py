@@ -75,8 +75,12 @@ edit(STORE, [
         "      coreTemplates.value.forEach((category) => {\n        category.templates.forEach((template) => {\n",
         "      coreTemplates.value.forEach((category) => {\n        category.templates.forEach((template) => {\n          if ((template as { openSource?: boolean }).openSource === false) return\n",
     ),
-    (re.compile(r"      if \(categoryId === 'partner-nodes'\) \{.*?\n      \}\n\n", re.S), ""),
-    (re.compile(r"      // 3\.5\. Partner Nodes.*?\n      if \(partnerNodeCount > 0\) \{.*?\n      \}\n\n", re.S), ""),
+    (
+        "      const partnerNodeCount = enhancedTemplates.value.filter(\n        (t) => t.isPartnerNode\n      ).length\n\n"
+        "      const partnerNodesItem = virtualNavItem('partner-nodes')\n"
+        "      if (partnerNodeCount > 0 && partnerNodesItem) items.push(partnerNodesItem)\n\n",
+        "",
+    ),
 ])
 edit("src/platform/workflow/templates/components/TemplateFilterControls.vue", [
     (re.compile(r'  <AppMultiSelect\n    v-model="selectedRunsOn".*?\n  />\n\n?', re.S), ""),
@@ -87,7 +91,15 @@ edit("src/platform/workflow/templates/components/TemplateFilterControls.vue", [
         "defineModel<SelectOption[]>('selectedRunsOn', {\n",
     ),
 ])
-piece("03-templates.patch", [STORE, "src/platform/workflow/templates/components/TemplateFilterControls.vue"])
+CATALOG = "src/platform/workflow/templates/composables/useCatalogTemplateSource.ts"
+edit(CATALOG, [
+    ("const CATALOG_TEMPLATES_FLAG = 'catalog_templates_enabled'\n", ""),
+    (
+        re.compile(r"(export async function watchCatalogTemplatesFlag\(\): Promise<void> \{\n  if \(!isCloud\) return\n).*?\n\}\n", re.S),
+        lambda found: found.group(1) + "  flagEnabled = false\n}\n",
+    ),
+])
+piece("03-templates.patch", [STORE, "src/platform/workflow/templates/components/TemplateFilterControls.vue", CATALOG])
 
 HELP = "src/components/helpcenter/HelpCenterMenuContent.vue"
 edit(HELP, [
@@ -198,7 +210,7 @@ NAMES = {
     "src/scripts/defaultGraph.ts": [("      widgets_values: ['ComfyUI']\n", "      widgets_values: ['OpenNodes']\n")],
     "src/components/sidebar/ComfyMenuButton.vue": [('alt="ComfyUI Logo"', 'alt="OpenNodes UI Logo"')],
     "src/extensions/core/webcamCapture.ts": [("if you are not accessing ComfyUI on localhost", "if you are not accessing OpenNodes UI on localhost")],
-    "src/views/UserSelectView.vue": [('<h1 class="my-2.5 mb-7 font-normal">ComfyUI</h1>', '<h1 class="my-2.5 mb-7 font-normal">OpenNodes UI</h1>')],
+    "src/platform/localUsers/UserSelectView.vue": [('<h1 class="my-2.5 mb-7 font-normal">ComfyUI</h1>', '<h1 class="my-2.5 mb-7 font-normal">OpenNodes UI</h1>')],
     "src/platform/customNodes/manager/services/comfyManagerService.ts": [
         ("const errorContext = 'Updating ComfyUI'", "const errorContext = 'Updating OpenNodes UI'"),
         ("const errorContext = 'Rebooting ComfyUI'", "const errorContext = 'Rebooting OpenNodes UI'"),

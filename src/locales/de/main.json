@@ -4517,6 +4517,7 @@
       "templates": "Vorlagen",
       "workflows": "Workflows"
     },
+    "logout": "Abmelden",
     "mediaAssets": {
       "clearFilters": "Alle löschen",
       "dateAll": "Gesamter Zeitraum",

@@ -81,6 +81,7 @@ jobs:
         if: success() && steps.need.outputs.sync == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           for n in $(gh issue list --state open --search 'in:title "Upstream sync failed"' --json number --jq '.[].number'); do
             gh issue close "$n" --comment "Synced."
@@ -90,12 +91,13 @@ jobs:
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           {
-            echo "The sync with ComfyUI_frontend stopped. Nothing was pushed."
+            echo "The sync with ComfyUI_frontend stopped. Nothing was pushed. $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
             echo
             echo '```'
-            tail -c 60000 "$RUNNER_TEMP/sync.txt" 2>/dev/null
+            tail -c 60000 "$RUNNER_TEMP/sync.txt" 2>/dev/null || true
             echo '```'
           } > "$RUNNER_TEMP/issue.md"
           open=$(gh issue list --state open --search 'in:title "Upstream sync failed"' --json number --jq '.[0].number // empty')

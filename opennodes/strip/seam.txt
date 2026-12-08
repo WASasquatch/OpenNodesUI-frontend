@@ -4,29 +4,21 @@ packages/account-core/src/core/sessionTokenMint.ts | SessionTokenError | 1 impor
 packages/account-core/src/core/webSession.ts | classifyWebSessionFailure | 4 importers: packages/api-client/src/webSessionFetch.ts src/renderer/extensions/vueNodes/widgets/composables/useRemoteWidget.test.ts src/router.signedOutReroute.test.ts src/stores/bootstrapStore.test.ts
 packages/account-core/src/sso.ts | readSsoError, ssoStartUrl | 1 importers: src/router.ts
 packages/api-client/src/statusRetryTelemetry.ts | abortEnd, clearStatusRetryBudget, endForStop, trackStatusRetry | 5 importers: packages/api-client/src/fetchWithRetry.test.ts packages/api-client/src/fetchWithRetry.ts src/scripts/api.fetchApi.test.ts src/utils/axiosRetryableStatus.test.ts
-packages/telemetry/src/index.ts | setTelemetryRegistry, useTelemetry (all) | 128 importers: packages/api-client/src/ComfyApi.ts packages/api-client/src/fetchWithRetry.test.ts packages/settings-core/src/settingStore.ts src/base/common/downloadUtil.test.ts
+packages/telemetry/src/index.ts | setTelemetryRegistry, useTelemetry (all) | 132 importers: packages/api-client/src/ComfyApi.ts packages/api-client/src/fetchWithRetry.test.ts packages/settings-core/src/settingStore.ts src/base/common/downloadUtil.test.ts
 packages/telemetry/src/redactTelemetryUrls.ts | redactTelemetryError, redactTelemetryUrls | 2 importers: src/extensions/core/load3d/components/modelThumbnail.ts src/platform/customNodes/customNodeScripts.ts
-packages/telemetry/src/reportError.ts | flushErrorReports, reportError (all) | 242 importers: packages/api-client/src/ComfyApi.clientId.test.ts packages/api-client/src/ComfyApi.ts packages/mask-editor/src/ui/components/ImageLayerSettingsPanel.test.ts packages/mask-editor/src/ui/components/ImageLayerSettingsPanel.vue
-packages/telemetry/src/types.ts | TelemetryEvents, normalizeExecutionTriggerSource | 32 importers: packages/settings-core/src/settingStore.ts src/base/common/downloadUtil.test.ts src/base/common/downloadUtil.ts src/components/helpcenter/HelpCenterMenuContent.test.ts
+packages/telemetry/src/reportError.ts | flushErrorReports, reportError (all) | 249 importers: packages/api-client/src/ComfyApi.clientId.test.ts packages/api-client/src/ComfyApi.ts packages/mask-editor/src/ui/components/ImageLayerSettingsPanel.test.ts packages/mask-editor/src/ui/components/ImageLayerSettingsPanel.vue
+packages/telemetry/src/types.ts | TelemetryEvents, normalizeExecutionTriggerSource | 33 importers: packages/settings-core/src/settingStore.ts src/base/common/downloadUtil.test.ts src/base/common/downloadUtil.ts src/components/helpcenter/HelpCenterMenuContent.test.ts
 src/components/CloudButton.vue | default | 1 importers: src/components/TopMenuSection.vue
 src/components/actionbar/ComfyRunButton/CloudRunButtonWrapper.vue |  (all) | 2 importers: src/components/actionbar/ComfyRunButton/ComfyRunButton.test.ts src/components/actionbar/ComfyRunButton/ComfyRunButton.vue
 src/components/actionbar/PartnerNodesEducationCard.vue | default (all) | 2 importers: src/views/GraphView.test.ts src/views/GraphView.vue
-src/components/actionbar/PartnerNodesRunCaption.vue | default | 2 importers: src/components/TopMenuSection.vue src/components/actionbar/ComfyActionbar.vue
-src/components/dialog/content/setting/UserPanel.vue |  (all) | 1 importers: src/platform/settings/composables/useSettingUI.ts
 src/components/node/NodePricingBadge.vue | default | 2 importers: src/components/node/NodePreviewCard.vue src/components/searchbox/v2/NodeSearchListItem.vue
 src/components/searchbox/nodeSearchAgentContext.ts | nodeSearchAgentContext, useCanInstallNodePacks (all) | 4 importers: src/components/searchbox/NodeSearchBoxPopover.vue src/components/searchbox/v2/NodeSearchContent.test.ts src/components/sidebar/tabs/NodeLibrarySidebarTabV2.test.ts src/components/sidebar/tabs/NodeLibrarySidebarTabV2.vue
 src/components/searchbox/v2/NodeSearchAgentOption.vue | default | 1 importers: src/components/searchbox/v2/NodeSearchContent.vue
-src/components/sidebar/SidebarLogoutIcon.vue | default | 1 importers: src/components/sidebar/SideToolbar.vue
 src/components/sidebar/tabs/SidebarAskAgentRow.vue | default | 1 importers: src/components/sidebar/tabs/ModelLibrarySidebarTab.vue
 src/components/sidebar/tabs/modelLibrary/WorkspaceLibrarySection.vue | default | 1 importers: src/components/sidebar/tabs/ModelLibrarySidebarTab.vue
 src/components/sidebar/tabs/modelLibrary/modelSearchAgentContext.ts | MODEL_SEARCH_ROW_KEYS, modelSearchAgentContext | 2 importers: src/components/sidebar/tabs/ModelLibrarySidebarTab.vue src/platform/assets/components/AssetBrowserModal.vue
 src/components/sidebar/tabs/nodeLibrary/NodeLibraryAskAgentRow.vue | default | 1 importers: src/components/sidebar/tabs/NodeLibrarySidebarTabV2.vue
 src/components/topbar/AgentEntryButton.vue | default | 1 importers: src/components/TopbarActions.vue
-src/components/topbar/CurrentUserButton.vue | default (all) | 5 importers: src/components/TopMenuSection.vue src/components/TopbarActions.vue src/components/sidebar/SideToolbar.vue src/components/topbar/WorkflowTabs.test.ts
-src/components/topbar/LoginButton.vue | default (all) | 4 importers: src/components/TopMenuSection.vue src/components/TopbarActions.vue src/components/sidebar/SideToolbar.vue src/components/topbar/WorkflowTabs.test.ts
-src/composables/auth/useAuthActions.ts | useAuthActions (all) | 2 importers: src/composables/useCoreCommands.test.ts src/composables/useCoreCommands.ts
-src/composables/auth/useAuthDialogs.ts | useAuthDialogs | 3 importers: src/composables/useCoreCommands.ts src/router.ts src/services/extensionDialogService.ts
-src/composables/auth/useCurrentUser.ts | useCurrentUser (all) | 30 importers: src/components/TopMenuSection.test.ts src/components/TopMenuSection.vue src/components/TopbarActions.vue src/components/dialog/DeploySetupAgentMenu.test.ts
 src/composables/node/useNodePricing.ts | useNodePricing (all) | 6 importers: src/composables/node/useNodeBadge.test.ts src/composables/node/useNodeBadge.ts src/renderer/extensions/vueNodes/composables/usePartitionedBadges.test.ts src/systems/badgeSystem.pricing.test.ts
 src/composables/useAgentExtensionNotices.ts | useAgentExtensionNotices (all) | 3 importers: src/App.askAgentPort.test.ts src/App.test.ts src/App.vue
 src/composables/useAgentSidebarTabs.ts | useAgentSidebarTabs | 1 importers: src/components/sidebar/SidebarExtensionTabButton.vue
@@ -38,6 +30,7 @@ src/extensions/core/cloudRemoteConfig.ts |  (all) | 2 importers: src/extensions/
 src/extensions/core/cloudSessionCookie.ts |  (all) | 3 importers: src/extensions/core/index.cloudModuleRejection.test.ts src/extensions/core/index.cloudSessionCookieLogoutFallback.test.ts src/extensions/core/index.ts
 src/lib/litegraph/src/utils/namedValuesShadowDiffTelemetry.ts | beginNamedValuesShadowDiffLoad, endNamedValuesShadowDiffLoad, reportNamedValuesShadowDiff | 2 importers: src/lib/litegraph/src/LGraph.ts src/lib/litegraph/src/LGraphNode.ts
 src/platform/account/auth/WorkspaceAuthGate.vue | default | 1 importers: src/views/layouts/LayoutDefault.vue
+src/platform/account/components/CurrentUserButton.vue | default (all) | 5 importers: src/components/TopMenuSection.vue src/components/TopbarActions.vue src/components/sidebar/SideToolbar.vue src/components/topbar/WorkflowTabs.test.ts
 src/platform/account/components/dialogs/settings/BillingTab.vue |  (all) | 2 importers: src/platform/settings/composables/useSettingUI.test.ts src/platform/settings/composables/useSettingUI.ts
 src/platform/account/components/dialogs/settings/BillingTabLegacy.vue |  (all) | 2 importers: src/platform/settings/composables/useSettingUI.test.ts src/platform/settings/composables/useSettingUI.ts
 src/platform/account/components/dialogs/settings/WorkspaceSettingsPanelContent.vue |  (all) | 1 importers: src/platform/settings/composables/useSettingUI.ts
@@ -47,11 +40,17 @@ src/platform/account/composables/useWorkspaceDialogs.ts | useWorkspaceDialogs | 
 src/platform/assets/components/UploadModelUpgradeModal.vue | default | 1 importers: src/platform/assets/composables/useModelUpload.ts
 src/platform/auth/cloudApiAuthProvider.ts | installCloudApiAuth | 3 importers: src/main.ts src/scripts/api.fetchApi.test.ts src/scripts/api.socketReset.test.ts
 src/platform/auth/components/LocalRunButtonWrapper.vue |  (all) | 2 importers: src/components/actionbar/ComfyRunButton/ComfyRunButton.test.ts src/components/actionbar/ComfyRunButton/ComfyRunButton.vue
+src/platform/auth/components/LoginButton.vue | default (all) | 4 importers: src/components/TopMenuSection.vue src/components/TopbarActions.vue src/components/sidebar/SideToolbar.vue src/components/topbar/WorkflowTabs.test.ts
+src/platform/auth/components/UserPanel.vue |  (all) | 1 importers: src/platform/settings/composables/useSettingUI.ts
+src/platform/auth/composables/useAuthActions.ts | useAuthActions (all) | 2 importers: src/composables/useCoreCommands.test.ts src/composables/useCoreCommands.ts
+src/platform/auth/composables/useAuthDialogs.ts | useAuthDialogs | 3 importers: src/composables/useCoreCommands.ts src/router.ts src/services/extensionDialogService.ts
+src/platform/auth/composables/useCurrentUser.ts | useCurrentUser (all) | 30 importers: src/components/TopMenuSection.test.ts src/components/TopMenuSection.vue src/components/TopbarActions.vue src/components/dialog/DeploySetupAgentMenu.test.ts
 src/platform/auth/currentUserAccess.ts | provideCurrentUser, useCurrentUserAccess | 6 importers: src/platform/customNodes/lateLoading/cpuServerStep.test.ts src/platform/customNodes/lateLoading/lateLoading.test.ts src/platform/support/openSupportForm.test.ts src/platform/support/openSupportForm.ts
 src/platform/auth/desktopHost/desktopHostAuthBridge.ts |  | 1 importers: src/types/index.ts
 src/platform/auth/desktopHost/desktopHostSession.ts | isDesktopHostSignedIn, startDesktopHostSession, stopDesktopHostSession (all) | 3 importers: src/main.ts src/platform/queue/submission/queueSubmission.ts src/scripts/app.test.ts
 src/platform/auth/firebaseIdentity.ts | firebaseIdentity (all) | 9 importers: src/main.ts src/platform/onboarding/onboardingReset.test.ts src/platform/workflowErrors/missingModel/missingModelDownloadStore.test.ts src/renderer/extensions/firstRunTour/gettingStarted/firstRunEntry.test.ts
 src/platform/auth/localWeb/localWebSession.ts |  (all) | 1 importers: src/main.ts
+src/platform/auth/partnerNode/PartnerNodesRunCaption.vue | default | 2 importers: src/components/TopMenuSection.vue src/components/actionbar/ComfyActionbar.vue
 src/platform/auth/partnerNode/partnerNodeQueueToken.ts | queueAuthToken | 1 importers: src/platform/queue/submission/queueSubmission.ts
 src/platform/auth/partnerNode/usePartnerNodesRunGate.ts | partnerRunGateBlocksAutoQueue (all) | 3 importers: src/platform/queue/runtime/autoQueueService.test.ts src/platform/queue/runtime/autoQueueService.ts src/platform/queue/submission/queueSubmission.ts
 src/platform/auth/session/cloudIdentityBoot.ts | bootCloudIdentity, cloudSignIn (all) | 6 importers: src/router.cloudAuthGuard.test.ts src/router.desktopLoginReroute.test.ts src/router.signedOutReroute.test.ts src/router.ts
@@ -60,14 +59,17 @@ src/platform/auth/session/components/SessionReconnecting.vue | default | 1 impor
 src/platform/auth/session/sessionRevokedError.ts | sessionRevokedRefusal | 1 importers: src/platform/settings/globalSettingsApi.ts
 src/platform/auth/session/ssoReentryStorage.ts | hasRecentSsoReentry, markSsoReentry, readSsoHint | 1 importers: src/router.ts
 src/platform/auth/session/webSessionUser.ts | webSessionUser | 2 importers: src/utils/sessionFeatureFlagOverride.test.ts src/utils/sessionFeatureFlagOverride.ts
+src/platform/auth/sso/ssoEntryQuery.ts | SSO_ENTRY_OPEN_QUERY | 1 importers: src/router.ts
 src/platform/auth/sso/ssoTelemetry.ts | trackSsoRequiredShown | 1 importers: src/router.ts
+src/platform/auth/stores/apiKeyAuthStore.ts | useApiKeyAuthStore | 6 importers: src/platform/queue/submission/queueSubmission.ts src/router.signedOutReroute.test.ts src/router.ts src/scripts/app.test.ts
+src/platform/auth/stores/authStore.ts | useAuthStore (all) | 20 importers: src/main.ts src/platform/onboarding/onboardingReset.test.ts src/platform/onboarding/onboardingReset.ts src/platform/queue/submission/queueSubmission.ts
 src/platform/auth/unified/remintRetry.ts | fetchWithUnifiedRemint, shouldRemintCloudRequest (all) | 2 importers: src/platform/settings/globalSettingsApi.test.ts src/platform/settings/globalSettingsApi.ts
 src/platform/billing/billingWeb.ts | normalizeHostedBillingDestination | 1 importers: src/composables/useFeatureFlags.ts
-src/platform/billing/budgetRefusalDialog.ts | showBudgetCheckUnavailableDialog, showOwnerBudgetRefusalDialog, trackMemberBudgetRefusalViewed | 1 importers: src/platform/queue/submission/queueSubmission.ts
+src/platform/billing/budgetRefusalDialog.ts | showBudgetCheckUnavailableDialog, showOwnerBudgetRefusalDialog, showServedBudgetRefusal, trackMemberBudgetRefusalViewed (all) | 4 importers: src/components/actionbar/ComfyActionbar.vue src/platform/queue/composables/useHeldJobResume.test.ts src/platform/queue/composables/useHeldJobResume.ts src/platform/queue/submission/queueSubmission.ts
 src/platform/billing/components/TopbarSubscribeButton.vue | default | 1 importers: src/components/TopbarActions.vue
 src/platform/billing/components/settings/CreditsPanel.vue |  (all) | 1 importers: src/platform/settings/composables/useSettingUI.ts
 src/platform/billing/composables/types.ts |  | 1 importers: src/services/dialogServiceTypes.ts
-src/platform/billing/composables/useBillingCapabilities.ts | useBillingCapabilities (all) | 4 importers: src/platform/settings/composables/useSettingUI.test.ts src/platform/settings/composables/useSettingUI.ts src/scripts/app.test.ts src/services/dialogService.errorCatalog.test.ts
+src/platform/billing/composables/useBillingCapabilities.ts | useBillingCapabilities (all) | 6 importers: src/components/actionbar/ComfyActionbar.test.ts src/components/actionbar/ComfyActionbar.vue src/platform/settings/composables/useSettingUI.test.ts src/platform/settings/composables/useSettingUI.ts
 src/platform/billing/composables/useBillingContext.ts | useBillingContext (all) | 11 importers: src/components/actionbar/ComfyActionbar.test.ts src/composables/useCoreCommands.selectOnly.test.ts src/composables/useCoreCommands.test.ts src/platform/queue/commands/useQueueCommands.ts
 src/platform/billing/composables/useBillingDialogs.ts | useBillingDialogs (all) | 2 importers: src/scripts/app.test.ts src/services/extensionDialogService.ts
 src/platform/billing/composables/useSubscriptionPaywall.ts | useSubscriptionPaywall (all) | 3 importers: src/composables/useCoreCommands.test.ts src/platform/queue/commands/useQueueCommands.ts src/renderer/extensions/firstRunTour/tour/useFirstRunTourController.test.ts
@@ -94,7 +96,6 @@ src/platform/cloud/oauth/oauthState.ts | captureOAuthRequestId, clearOAuthReques
 src/platform/cloud/onboarding/auth.ts |  (all) | 1 importers: src/router.ts
 src/platform/cloud/onboarding/desktopLoginRedemption.ts | hasPendingDesktopLoginCode, installDesktopLoginRedemption | 2 importers: src/router.desktopLoginReroute.test.ts src/router.ts
 src/platform/cloud/onboarding/onboardingCloudRoutes.ts |  (all) | 1 importers: src/router.ts
-src/platform/cloud/onboarding/sso/ssoEntryQuery.ts | SSO_ENTRY_OPEN_QUERY | 1 importers: src/router.ts
 src/platform/cloud/onboarding/sso/ssoReentry.ts | decideSsoReentry | 1 importers: src/router.ts
 src/platform/customNodes/manager/composables/dialogs/useManagerSurveyDialog.ts | useManagerSurveyDialog (all) | 2 importers: src/components/TopMenuSection.test.ts src/components/TopMenuSection.vue
 src/platform/links/productLink.ts | productLink | 3 importers: src/composables/useExternalLink.ts src/renderer/extensions/firstRunTour/gettingStarted/tutorialCards.ts src/stores/aboutPanelStore.ts
@@ -125,7 +126,7 @@ src/platform/telemetry/customNodeLoadTelemetry.ts | CUSTOM_NODE_FAILURES_TRUNCAT
 src/platform/telemetry/firebaseConfigSourceTelemetry.ts | reportFirebaseConfigSource | 1 importers: src/main.ts
 src/platform/telemetry/hostTelemetryEnabled.ts | isHostTelemetryEnabled | 1 importers: src/core/graph/widgets/dynamicGroupDiagnostics.ts
 src/platform/telemetry/hostUserIdSync.ts | syncHostUserIdWithFirebaseAuth | 1 importers: src/main.ts
-src/platform/telemetry/imageFailureDiagnostics.ts | describeImageLoadFailure, resetImageFailureProbesForTest | 4 importers: src/composables/node/useNodeImage.ts src/renderer/extensions/vueNodes/VideoPreview.test.ts src/renderer/extensions/vueNodes/VideoPreview.vue src/renderer/extensions/vueNodes/components/ImagePreview.vue
+src/platform/telemetry/imageFailureDiagnostics.ts | describeImageLoadFailure, resetImageFailureProbesForTest | 6 importers: src/components/sidebar/tabs/queue/ResultVideo.test.ts src/components/sidebar/tabs/queue/ResultVideo.vue src/composables/node/useNodeImage.ts src/renderer/extensions/vueNodes/VideoPreview.test.ts
 src/platform/telemetry/initDatadogRum.ts |  (all) | 1 importers: src/bootstrap.ts
 src/platform/telemetry/initErrorReporter.ts |  (all) | 2 importers: src/bootstrap.ts src/main.ts
 src/platform/telemetry/initHostTelemetry.ts |  (all) | 1 importers: src/main.ts
@@ -134,7 +135,7 @@ src/platform/telemetry/initTelemetry.ts |  (all) | 1 importers: src/main.ts
 src/platform/telemetry/nodeAdded/installNodeAddedTelemetry.ts | installNodeAddedTelemetry | 1 importers: src/scripts/app.ts
 src/platform/telemetry/nodeAdded/nodeAddSource.ts | withNodeAddSource | 9 importers: src/components/searchbox/NodeSearchBoxPopover.vue src/components/sidebar/tabs/NodeLibrarySidebarTab.vue src/components/sidebar/tabs/nodeLibrary/NodeBookmarkTreeExplorer.vue src/composables/node/useNodeDragToCanvas.ts
 src/platform/telemetry/perf/bootstrapTracer.ts | bootstrapTracer | 11 importers: src/components/graph/GraphCanvas.test.ts src/components/graph/GraphCanvas.vue src/extensions/core/touchCanvasAccess.test.ts src/extensions/core/touchCanvasAccess.ts
-src/platform/telemetry/searchQuery/useSearchQueryTracking.ts | useSearchQueryTracking (all) | 9 importers: src/components/searchbox/NodeSearchBox.vue src/components/searchbox/v2/NodeSearchContent.vue src/components/sidebar/tabs/AppsSidebarTab.test.ts src/components/sidebar/tabs/BaseWorkflowsSidebarTab.vue
+src/platform/telemetry/searchQuery/useSearchQueryTracking.ts | trackSearchQuery, useSearchQueryTracking (all) | 10 importers: src/components/searchbox/NodeSearchBox.vue src/components/searchbox/v2/NodeSearchContent.vue src/components/sidebar/tabs/AppsSidebarTab.test.ts src/components/sidebar/tabs/BaseWorkflowsSidebarTab.vue
 src/platform/telemetry/storeReadiness.ts | markStoresPending, markStoresReady | 1 importers: src/main.ts
 src/platform/telemetry/utils/getExecutionContext.ts | getExecutionContext (all) | 2 importers: src/platform/queue/submission/queueSubmission.ts src/scripts/app.test.ts
 src/platform/telemetry/utils/getShellLayoutSnapshot.ts | getShellLayoutSnapshot | 1 importers: src/views/GraphView.vue
@@ -154,7 +155,7 @@ src/platform/workflow/templates/stores/partnerNodesEducationStore.ts | usePartne
 src/platform/workflowErrors/agentEntryPoint.ts | buildEntryPointContext | 2 importers: src/platform/workflow/templates/components/WorkflowTemplateSelectorDialog.vue src/platform/workflow/templates/utils/templateDownloadAgent.ts
 src/platform/workflowErrors/agentErrorContext.ts |  | 2 importers: src/platform/queue/components/job/useAskAgentAboutJob.test.ts src/platform/workflow/templates/utils/templateDownloadAgent.ts
 src/platform/workflowErrors/askAgentPort.ts | AskAgentPortKey, useAskAgentPort (all) | 27 importers: src/App.askAgentPort.test.ts src/App.vue src/components/searchbox/NodeSearchBoxPopover.vue src/components/searchbox/v2/NodeSearchContent.test.ts
-src/platform/workflowErrors/errorCatalog/accountPreconditionRouting.ts | budgetCapRefusalMessage, isBudgetCheckUnavailable, ownerBudgetRefusal, promptErrorHasLockedCredits, promptErrorNeedsGoogleSignIn, promptRefusalMessageKey, promptRefusalPrecondition, resolveAccountPrecondition, retryAfterSeconds, servedRunRefusal, withRefusalReason | 6 importers: src/platform/queue/submission/queueSubmission.ts src/platform/workflowErrors/errorCatalog/errorMessageResolver.test.ts src/platform/workflowErrors/errorCatalog/promptErrorResolver.ts src/scripts/app.ts
+src/platform/workflowErrors/errorCatalog/accountPreconditionRouting.ts | budgetCapRefusalMessage, isBudgetCheckUnavailable, ownerBudgetRefusal, promptErrorHasLockedCredits, promptErrorNeedsGoogleSignIn, promptRefusalMessageKey, promptRefusalPrecondition, resolveAccountPrecondition, retryAfterSeconds, servedRunRefusal, withRefusalReason | 7 importers: src/platform/queue/composables/useHeldJobResume.ts src/platform/queue/submission/queueSubmission.ts src/platform/workflowErrors/errorCatalog/errorMessageResolver.test.ts src/platform/workflowErrors/errorCatalog/promptErrorResolver.ts
 src/platform/workflowErrors/panel/DeploymentBuildActions.vue | default | 1 importers: src/platform/workflowErrors/panel/ErrorGroupList.vue
 src/platform/workflowErrors/panel/buildAgentErrorContext.ts | buildAllErrorContext, buildGroupErrorContext, buildMissingModelErrorContext, buildMissingPackErrorContext | 4 importers: src/platform/workflowErrors/missingModel/components/MissingModelRow.vue src/platform/workflowErrors/overlay/useErrorOverlayState.ts src/platform/workflowErrors/panel/ErrorGroupList.vue src/platform/workflowErrors/panel/MissingPackGroupRow.vue
 src/platform/workspace/api/deploymentListingTimeouts.ts | DEPLOYMENT_LISTING_BACKSTOP_MS, DEPLOYMENT_LISTING_EXTENSIONS_WAIT_MS, DEPLOYMENT_LISTING_NO_HINT_WAIT_MS, DEPLOYMENT_LISTING_TIMEOUT_MS | 4 importers: src/components/TopMenuSection.test.ts src/components/graph/GraphCanvas.test.ts src/platform/workflowErrors/missingModel/releaseModelOptions.test.ts src/platform/workflowErrors/missingModel/releaseModelOptions.ts
@@ -182,20 +183,22 @@ src/platform/workspace/platformFrame/PlatformFrameHost.vue | default | 1 importe
 src/platform/workspace/platformFrame/customDeploymentTelemetry.ts | trackBuildOfferClicked | 1 importers: src/platform/workflowErrors/overlay/ErrorOverlayBuildOffer.vue
 src/platform/workspace/platformFrame/openCloudExtensions.ts | openCloudExtensions | 1 importers: src/components/TopMenuSection.vue
 src/platform/workspace/platformFrame/platformFrameBuild.ts | KEPT_BUILD_KEY, buildRowProgress, isInFlight, isStale | 4 importers: src/platform/workflow/persistence/base/storageIO.ts src/platform/workflowErrors/panel/RunningBuildLink.vue src/platform/workflowErrors/panel/useRunningBuild.ts src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts
-src/platform/workspace/platformFrame/platformFrameStore.ts | usePlatformFrameStore | 5 importers: src/platform/assets/components/UploadModelDestination.test.ts src/platform/workflowErrors/panel/RunningBuildLink.vue src/platform/workflowErrors/panel/useRunningBuild.ts src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts
+src/platform/workspace/platformFrame/platformFrameStore.ts | usePlatformFrameStore | 6 importers: src/platform/assets/components/UploadModelDestination.test.ts src/platform/workflowErrors/panel/RunningBuildLink.vue src/platform/workflowErrors/panel/useBuildInstall.ts src/platform/workflowErrors/panel/useRunningBuild.ts
 src/platform/workspace/platformFrame/useDeploymentModelsFrame.ts | useDeploymentModelsFrame (all) | 3 importers: src/components/sidebar/tabs/ModelLibrarySidebarTab.test.ts src/components/sidebar/tabs/ModelLibrarySidebarTab.vue src/platform/assets/components/UploadModelDialog.vue
 src/platform/workspace/platformFrame/watchBuildOfferShown.ts | watchBuildOfferShown | 1 importers: src/platform/workflowErrors/overlay/ErrorOverlayBuildOffer.vue
+src/platform/workspace/projects/projectsStore.ts | useProjectsStore | 2 importers: src/components/sidebar/tabs/BaseWorkflowsSidebarTab.test.ts src/components/sidebar/tabs/BaseWorkflowsSidebarTab.vue
+src/platform/workspace/projects/useProjectDialogs.ts | useProjectDialogs | 1 importers: src/components/sidebar/tabs/BaseWorkflowsSidebarTab.vue
+src/platform/workspace/projects/workflowCopyApi.ts | mirrorNameOf | 1 importers: src/components/sidebar/tabs/BaseWorkflowsSidebarTab.vue
 src/platform/workspace/runNeedsCustomBuild.ts | heldForCustomBuild (all) | 2 importers: src/platform/queue/submission/queueSubmission.ts src/scripts/app.test.ts
 src/platform/workspace/stores/deploymentLibraryModelsStore.ts | deploymentDownloads, useDeploymentLibraryModelsStore | 4 importers: src/components/sidebar/tabs/ModelLibrarySidebarTab.vue src/platform/assets/stores/assetsStore.ts src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.deployment.test.ts src/renderer/extensions/vueNodes/widgets/composables/useComboWidget.ts
 src/platform/workspace/stores/deploymentPickStore.ts | useDeploymentPickStore | 24 importers: src/components/TopMenuSection.test.ts src/components/graph/GraphCanvas.test.ts src/components/sidebar/tabs/ModelLibrarySidebarTab.test.ts src/composables/useCoreCommands.test.ts
+src/platform/workspace/stores/deploymentStartStore.ts | useDeploymentStartStore | 1 importers: src/components/actionbar/ComfyActionbar.vue
 src/platform/workspace/stores/partnerNodeGovernanceStore.ts | usePartnerNodeGovernanceStore | 2 importers: src/platform/settings/composables/useSettingUI.test.ts src/platform/settings/composables/useSettingUI.ts
-src/platform/workspace/stores/teamWorkspaceStore.ts | useTeamWorkspaceStore | 24 importers: src/components/sidebar/tabs/ModelLibrarySidebarTab.test.ts src/composables/useCoreCommands.test.ts src/composables/useUrlActionLoaders.test.ts src/composables/useUrlActionLoaders.ts
+src/platform/workspace/stores/teamWorkspaceStore.ts | useTeamWorkspaceStore | 23 importers: src/components/sidebar/tabs/ModelLibrarySidebarTab.test.ts src/composables/useCoreCommands.test.ts src/composables/useUrlActionLoaders.test.ts src/composables/useUrlActionLoaders.ts
 src/platform/workspace/utils/platformLink.ts | platformLinkRel, platformSurfaceLink | 1 importers: src/platform/workflowErrors/panel/RunningBuildLink.vue
 src/platform/workspace/workspaceConstants.ts | WORKSPACE_STORAGE_KEYS | 2 importers: src/platform/workflow/persistence/base/storageKeys.ts src/platform/workflow/persistence/composables/useWorkflowPersistenceV2.test.ts
 src/renderer/extensions/linearMode/PartnerNodesList.vue | default | 1 importers: src/renderer/extensions/linearMode/LinearControls.vue
 src/renderer/extensions/propertiesPanel/propertiesPanelTabTelemetry.ts | trackPropertiesPanelTabOpened | 1 importers: src/renderer/extensions/propertiesPanel/PropertiesPanel.vue
-src/stores/apiKeyAuthStore.ts | useApiKeyAuthStore | 7 importers: src/platform/queue/submission/queueSubmission.ts src/router.signedOutReroute.test.ts src/router.ts src/scripts/app.test.ts
-src/stores/authStore.ts | useAuthStore (all) | 21 importers: src/main.ts src/platform/onboarding/onboardingReset.test.ts src/platform/onboarding/onboardingReset.ts src/platform/queue/submission/queueSubmission.ts
 src/workbench/extensions/agent/composables/agent/createAskAgentPort.ts | createAskAgentPort (all) | 2 importers: src/App.askAgentPort.test.ts src/App.vue
 src/workbench/extensions/agent/composables/agent/useAgentConsent.ts | useAgentConsent (all) | 4 importers: src/components/TopbarActions.vue src/components/dialog/DeploySetupAgentMenu.test.ts src/components/helpcenter/HelpCenterMenuContent.test.ts src/components/topbar/WorkflowTabs.test.ts
 src/workbench/extensions/agent/composables/agent/useAskAgentAboutNodes.ts | useAskAgentAboutNodes (all) | 2 importers: src/components/graph/SelectionToolbox.test.ts src/components/graph/selectionToolbox/AskAgentComposer.vue

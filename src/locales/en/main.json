@@ -1014,6 +1014,7 @@
     "closeSidebar": "Close sidebar",
     "themeToggle": "Toggle Theme",
     "helpCenter": "Help Center",
+    "logout": "Logout",
     "queue": "Queue",
     "nodeLibrary": "Node Library",
     "nodes": "Nodes",
@@ -3232,10 +3233,13 @@
         "apiKey": "The API key you're using has used its budget for this month. It can run again on {resetDate}, or contact a workspace owner to raise it.",
         "deployment": "This deployment has used its budget for this month, so it's paused. Contact a workspace owner to raise the budget, then start it again.",
         "runningJobsMayStop": "Jobs that are already running may also stop if they need more of this budget.",
+        "batchQueued": "{queued} of {n} run queued. | {queued} of {n} runs queued.",
+        "batchNotRun": "{n} didn't run.",
         "owner": {
           "workspace": "This workspace has used its budget: {spent} of {limit} credits this month. Raise the budget to run now, or wait until {resetDate}.",
           "user": "You've used your budget: {spent} of {limit} credits this month. Raise it to run now, or wait until {resetDate}.",
           "apiKey": "The API key you're using has used its budget: {spent} of {limit} credits this month. Raise it to run now, or wait until {resetDate}.",
+          "heldJobTitle": "This job is still on hold",
           "deployment": "This deployment has used its budget: {spent} of {limit} credits this month, so it's paused. Raise the budget, then start the deployment again.",
           "raiseBudget": "Raise budget",
           "moreBudgets": "View {n} more budget at its limit | View {n} more budgets at their limit",
@@ -3436,6 +3440,11 @@
       "cancelled": {
         "title": "Your plan is cancelled"
       }
+    },
+    "projectChange": {
+      "freezesIntro": "This project will become read-only: | These {count} projects will become read-only:",
+      "freezesOutro": "You’ll still be able to view them, but you won’t be able to edit or run anything. Nothing will be deleted.",
+      "limitIntro": "All your projects will stay active. Nothing will be frozen or deleted."
     }
   },
   "projects": {
@@ -3488,6 +3497,25 @@
       "plansUnavailable": "The plans could not be opened. Try again.",
       "notFound": "This project can't be found. It may have been removed, or you may no longer have access.",
       "unknown": "Something went wrong. Try again."
+    },
+    "copy": {
+      "menuItem": "Copy to project…",
+      "title": "Copy to project",
+      "intro": "Copy “{name}” into a project. The original stays as it is.",
+      "project": "Project",
+      "selectProject": "Select a project",
+      "hint": "Only projects where you can add workflows are listed.",
+      "copiedHeading": "Copied",
+      "theWorkflow": "the workflow",
+      "notCopiedHeading": "Not copied",
+      "runs": "runs",
+      "outputs": "outputs",
+      "shareLinks": "share links",
+      "copied": "Copied to {project}",
+      "copiedDescription": "{name} is now in {project}. The original is unchanged.",
+      "search": "Search projects",
+      "noProjects": "No projects available",
+      "noProjectsMessage": "You can copy a workflow into a project where you're a Builder or Project admin. You aren't in any project yet."
     }
   },
   "deploymentSwitcher": {
@@ -3497,10 +3525,13 @@
     "namedDeployment": "{name}",
     "version": "v{version}",
     "labelWithDetail": "{label} · {detail}",
+    "updatingVersion": "v{version}, updating to v{next}",
+    "updatingTo": "Updating to v{next}",
     "minutesLeft": "~{count} min left",
     "openShortcut": "Press O to open it on Platform.",
     "status": {
       "building": "Building",
+      "updating": "Updating",
       "stopped": "Stopped",
       "stopping": "Stopping",
       "failed": "Failed",
@@ -3530,7 +3561,7 @@
       "missingModels": "{count} missing model | {count} missing models",
       "more": "+{count} more",
       "showLess": "Show less",
-      "createCustomBuild": "Create a Custom Build",
+      "createCustomBuild": "Create Custom Build",
       "switch": "Switch"
     },
     "runsThisWorkflow": "Runs this workflow",
@@ -3554,8 +3585,8 @@
     "defaultDeleted": "Deleted",
     "lookupUnavailable": "Could not check which deployment this editor runs on.",
     "lookupUnavailableDetail": "The models shown are Comfy Cloud's. Reload to try again.",
-    "compatibleEnvironments": "Compatible environments",
-    "incompatibleEnvironments": "Incompatible environments",
+    "compatibleEnvironments": "Compatible builds",
+    "incompatibleEnvironments": "Incompatible builds",
     "missingNodesAfterReason": "It cannot run this workflow. It is missing {nodes}.",
     "notCheckedAfterReason": "Could not check whether it can run this workflow.",
     "start": "Start",
@@ -4436,6 +4467,8 @@
     "setUpCustomDeployment": "Set up a Custom Build",
     "addToBuild": "Add these to {build}, then deploy a new version.",
     "addToDeploymentBuild": "Add these to {deployment}'s build on Platform, then deploy a new version.",
+    "addModelsToBuild": "Add these models to {build}.",
+    "addModelsToDeploymentBuild": "Add these models to {deployment}'s build.",
     "editBuildOnPlatform": "Edit build on Platform",
     "addMissingItems": "Add missing items to Build",
     "buildingVersion": "Building v{version}",
@@ -4816,6 +4849,41 @@
         "itemLabel": "{nodeName}",
         "toastTitle": "Insufficient credits",
         "toastMessage": "This run billed your personal account, which is out of credits."
+      },
+      "budget_exceeded": {
+        "title": "@:queue.heldBudgetUsedUp",
+        "message": "@:subscription.plansLink.budgetRefused.unscopedNoDate",
+        "itemLabel": "{nodeName}",
+        "toastTitle": "@:queue.heldBudgetUsedUp",
+        "toastMessage": "@:subscription.plansLink.budgetRefused.unscopedNoDate"
+      },
+      "budget_exceeded_workspace": {
+        "title": "@:queue.heldBudgetUsedUp",
+        "message": "@:subscription.plansLink.budgetRefused.workspaceNoDate",
+        "itemLabel": "{nodeName}",
+        "toastTitle": "@:queue.heldBudgetUsedUp",
+        "toastMessage": "@:subscription.plansLink.budgetRefused.workspaceNoDate"
+      },
+      "budget_exceeded_user": {
+        "title": "@:queue.heldBudgetUsedUp",
+        "message": "@:subscription.plansLink.budgetRefused.userNoDate",
+        "itemLabel": "{nodeName}",
+        "toastTitle": "@:queue.heldBudgetUsedUp",
+        "toastMessage": "@:subscription.plansLink.budgetRefused.userNoDate"
+      },
+      "budget_exceeded_apiKey": {
+        "title": "@:queue.heldBudgetUsedUp",
+        "message": "@:subscription.plansLink.budgetRefused.apiKeyNoDate",
+        "itemLabel": "{nodeName}",
+        "toastTitle": "@:queue.heldBudgetUsedUp",
+        "toastMessage": "@:subscription.plansLink.budgetRefused.apiKeyNoDate"
+      },
+      "budget_exceeded_deployment": {
+        "title": "@:queue.heldBudgetUsedUp",
+        "message": "@:subscription.plansLink.budgetRefused.deployment",
+        "itemLabel": "{nodeName}",
+        "toastTitle": "@:queue.heldBudgetUsedUp",
+        "toastMessage": "@:subscription.plansLink.budgetRefused.deployment"
       },
       "workspace_insufficient_credits": {
         "title": "Insufficient credits",
@@ -5570,6 +5638,9 @@
     "thinking": "Thinking...",
     "thinkingShortened": "Reasoning shortened: the rest was too long to save.",
     "working": "Working...",
+    "turnWaitStarting": "Waiting to start…",
+    "turnWaitLimitNotice": "{heading} This starts when it finishes. | {heading} This starts when one of them finishes.",
+    "turnWaitLimitNoticeFallback": "{heading} This starts when one of them finishes.",
     "helpful": "Helpful",
     "notHelpful": "Not helpful",
     "worked": "Worked",
@@ -5608,7 +5679,6 @@
     "coachBody": "Describe your ideas, ask it to build and run workflows. It sees your canvas and files.",
     "coachWorkflowBody": "Each workflow tab has its own chats. Switching tabs switches to that tab's chat.",
     "coachHistoryTitle": "Pick up where you left off",
-    "coachHoldNotice": "Your message will send when you finish or skip the tour.",
     "downloadAssets": "Download assets",
     "toolOpenedNewTab": "Opened a new tab",
     "toolOpeningNewTab": "Opening a new tab",

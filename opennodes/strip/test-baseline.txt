@@ -97,6 +97,7 @@ src/components/sidebar/tabs/ModelLibrarySidebarTab.test.ts :: ModelLibrarySideba
 src/components/sidebar/tabs/ModelLibrarySidebarTab.test.ts :: ModelLibrarySidebarTab workspace library reads the workspace library again on Refresh
 src/components/sidebar/tabs/NodeLibrarySidebarTabV2.test.ts :: NodeLibrarySidebarTabV2 asking the agent from All nodes offers the agent after the results too
 src/components/sidebar/tabs/NodeLibrarySidebarTabV2.test.ts :: NodeLibrarySidebarTabV2 asking the agent from All nodes offers the agent under the empty state and asks about the query
+src/components/sidebar/tabs/queue/ResultVideo.test.ts :: ResultVideo load failure telemetry reports a failed VHS preview once, then the failed fallback
 src/composables/useExternalLink.test.ts :: useExternalLink buildDocsUrl tags the docs URL with the campaign
 src/composables/useExternalLink.test.ts :: useExternalLink staticUrls should provide common external URLs
 src/composables/useFeatureFlags.test.ts :: useFeatureFlags agentInAppExperienceEnabled is true once the authenticated config grants it
@@ -268,13 +269,20 @@ src/platform/workflow/templates/components/WorkflowTemplateSelectorDialog.test.t
 src/platform/workflow/templates/components/WorkflowTemplateSelectorDialog.test.ts :: template search with no results tells the agent which filters were on
 src/platform/workflow/templates/composables/useTemplateFiltering.test.ts :: useTemplateFiltering Search relevance (MiniSearch) reports the visible sort to telemetry, not the persisted browse sort
 src/platform/workflow/templates/composables/useTemplateFiltering.test.ts :: useTemplateFiltering does not track filter changes when returning to the default sort
+src/platform/workflow/templates/composables/useTemplateFiltering.test.ts :: useTemplateFiltering holds local events while the list is loading, then sends them once with the loaded counts
+src/platform/workflow/templates/composables/useTemplateFiltering.test.ts :: useTemplateFiltering sends a catalog answer with its own inputs and counts
+src/platform/workflow/templates/composables/useTemplateFiltering.test.ts :: useTemplateFiltering sends no local event while the catalog answers
 src/platform/workflow/templates/composables/useWorkflowTemplateSelectorDialog.test.ts :: useWorkflowTemplateSelectorDialog show tracks telemetry with source
 src/platform/workflowErrors/errorCatalog/errorMessageResolver.test.ts :: errorMessageResolver a run Cloud refused with a served reason explains the reason manual_block
 src/platform/workflowErrors/errorCatalog/errorMessageResolver.test.ts :: errorMessageResolver a run Cloud refused with a served reason explains the reason project_cap_exceeded
 src/platform/workflowErrors/errorCatalog/errorMessageResolver.test.ts :: errorMessageResolver a run Cloud refused with a served reason explains the reason user_cap_exceeded
 src/platform/workflowErrors/errorCatalog/errorMessageResolver.test.ts :: errorMessageResolver a run Cloud refused with a served reason explains the reason workspace_cap_exceeded
 src/platform/workflowErrors/errorCatalog/errorMessageResolver.test.ts :: errorMessageResolver a run Cloud refused with a served reason falls back to English when the active locale lacks the sentence
+src/platform/workflowErrors/errorCatalog/errorMessageResolver.test.ts :: errorMessageResolver resolves Exception runtime execution errors to budget_exceeded by stable copy
+src/platform/workflowErrors/errorCatalog/errorMessageResolver.test.ts :: errorMessageResolver resolves Exception runtime execution errors to budget_exceeded_apiKey by stable copy
 src/platform/workflowErrors/errorCatalog/errorMessageResolver.test.ts :: errorMessageResolver resolves unknown validation errors to fallback catalog copy
+src/platform/workflowErrors/errorCatalog/promptErrorResolver.test.ts :: resolvePromptErrorMessage for a hard-cap refusal heads the overlay with how much of a batch ran when 1 of 2 runs queued, and keeps the whole refusal below it
+src/platform/workflowErrors/errorCatalog/promptErrorResolver.test.ts :: resolvePromptErrorMessage for a hard-cap refusal heads the overlay with how much of a batch ran when 7 of 10 runs queued, and keeps the whole refusal below it
 src/platform/workflowErrors/errorCatalog/promptErrorResolver.test.ts :: resolvePromptErrorMessage for a hard-cap refusal keeps the deployment sentence free of a reset date
 src/platform/workflowErrors/errorCatalog/promptErrorResolver.test.ts :: resolvePromptErrorMessage for a hard-cap refusal names the budget, its reset date and that running jobs may stop on Cloud
 src/platform/workflowErrors/missingModel/components/MissingModelRow.test.ts :: MissingModelRow ask agent keeps the model path intact in the accessible name
@@ -467,6 +475,8 @@ src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: Er
 src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis on Comfy Cloud, the summary offers a custom deployment for custom nodes Cloud lacks
 src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis on a deployment, the summary sends a missing model to the Build: true
 src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis opens cloud deployment from a reported out-of-memory issue
+src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis promises no new version when the frame installs the models and the Build has a name
+src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis promises no new version when the frame installs the models and the Build has no name
 src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis puts Ask agent beside Set up a Custom Build, leaving the title and description full width
 src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis while a first Custom Build runs from Comfy Cloud keeps the first build row once the editor parked that build
 src/renderer/extensions/propertiesPanel/workflowErrors.integration.test.ts :: ErrorGroupList selection emphasis while a first Custom Build runs from Comfy Cloud shows no first build row for a build the editor adopted from the deployment list

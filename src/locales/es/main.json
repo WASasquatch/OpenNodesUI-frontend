@@ -4517,6 +4517,7 @@
       "templates": "Plantillas",
       "workflows": "Flujos de trabajo"
     },
+    "logout": "Cerrar sesión",
     "mediaAssets": {
       "clearFilters": "Borrar todo",
       "dateAll": "Todo el tiempo",

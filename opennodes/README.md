@@ -11,7 +11,7 @@ Removes sign-in, accounts, billing, telemetry, cloud, partner node and agent fea
 | `strip/manifest.json` | Paths to delete, dependency edits, pinned values, the pieces in order, and what the bundle check enforces |
 | `strip/stubgen.mjs` | Writes `strip/overlay/` and `strip/seam.txt` from an unmodified upstream tree |
 | `strip/overlay/` | Generated stand-ins for deleted modules that kept code still imports |
-| `strip/overrides/` | Hand-written stand-ins. Copied over the overlay when present |
+| `strip/overrides/` | Hand-written stand-ins and test mocks. Copied over the overlay when present; the test sweep keeps them |
 | `readme/` | The README banner, in a dark and a light version |
 | `logo/opennodes.svg` | The Open Nodes mark, greyscale: the letters O and N joined, the O's right side being the N's left stem. Two paths, the O a step darker than the N |
 | `strip/brand/` | Logo, favicon, icons and the web manifest. The mark here is `logo/opennodes.svg` in one ink colour, `currentColor`, with the O at reduced opacity, so it follows a light or dark theme |

@@ -4517,6 +4517,7 @@
       "templates": "Template",
       "workflows": "Workflow"
     },
+    "logout": "Disconnetti",
     "mediaAssets": {
       "clearFilters": "Cancella tutto",
       "dateAll": "Tutto il periodo",

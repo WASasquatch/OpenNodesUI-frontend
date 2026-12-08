@@ -1,5 +1,5 @@
 diff --git a/src/composables/useCoreCommands.ts b/src/composables/useCoreCommands.ts
-index b89b0899ae..82197d576e 100644
+index 19760e9094..9dd95627ba 100644
 --- a/src/composables/useCoreCommands.ts
 +++ b/src/composables/useCoreCommands.ts
 @@ -680,7 +680,7 @@ export function useCoreCommands(): ComfyCommand[] {

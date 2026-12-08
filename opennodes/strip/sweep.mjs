@@ -96,8 +96,9 @@ export function sweepTests(root, manifest, base) {
     const subject = resolve(rel, `./${path.posix.relative(path.posix.dirname(rel), `${dir}/${stem}`)}`)
     return !!subject && inDeleted(subject)
   }
+  const overrides = path.join(root, 'opennodes', 'strip', 'overrides')
   let removed = 0
-  let pass = files.filter((rel) => fs.existsSync(path.join(root, rel)))
+  let pass = files.filter((rel) => fs.existsSync(path.join(root, rel)) && !fs.existsSync(path.join(overrides, rel)))
   for (;;) {
     let changed = 0
     for (const rel of pass) {

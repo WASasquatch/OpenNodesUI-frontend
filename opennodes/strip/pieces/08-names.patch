@@ -64,11 +64,24 @@ index f6dfc22cbd..af5f287946 100644
      }
  
      return executeRequest<null>(
+diff --git a/src/platform/localUsers/UserSelectView.vue b/src/platform/localUsers/UserSelectView.vue
+index aff8a29313..2f97c834fb 100644
+--- a/src/platform/localUsers/UserSelectView.vue
++++ b/src/platform/localUsers/UserSelectView.vue
+@@ -4,7 +4,7 @@
+       id="comfy-user-selection"
+       class="relative min-w-84 rounded-lg bg-background p-5 px-10 shadow-lg"
+     >
+-      <h1 class="my-2.5 mb-7 font-normal">ComfyUI</h1>
++      <h1 class="my-2.5 mb-7 font-normal">OpenNodes UI</h1>
+       <div class="flex w-full flex-col items-center">
+         <div class="flex w-full flex-col gap-2">
+           <label for="new-user-input">{{ $t('userSelect.newUser') }}:</label>
 diff --git a/src/scripts/defaultGraph.ts b/src/scripts/defaultGraph.ts
-index f897a19825..d24fe8eb79 100644
+index 2cb39cf426..735a7c3b4b 100644
 --- a/src/scripts/defaultGraph.ts
 +++ b/src/scripts/defaultGraph.ts
-@@ -181,7 +181,7 @@ const prodDefaultGraph: ComfyWorkflowJSON = {
+@@ -181,7 +181,7 @@ export const zImageTurboGraph: ComfyWorkflowJSON = {
          secondTabOffset: 80,
          secondTabWidth: 65
        },
@@ -90,16 +103,3 @@ index 610999a4bd..dd3540359f 100644
  ## Error Details
  - **Node ID:** ${redactText(String(error.nodeId ?? '')) || 'N/A'}
  - **Node Type:** ${redactText(error.nodeType || '') || 'N/A'}
-diff --git a/src/views/UserSelectView.vue b/src/views/UserSelectView.vue
-index f98266b9d2..6363625861 100644
---- a/src/views/UserSelectView.vue
-+++ b/src/views/UserSelectView.vue
-@@ -4,7 +4,7 @@
-       id="comfy-user-selection"
-       class="relative min-w-84 rounded-lg bg-background p-5 px-10 shadow-lg"
-     >
--      <h1 class="my-2.5 mb-7 font-normal">ComfyUI</h1>
-+      <h1 class="my-2.5 mb-7 font-normal">OpenNodes UI</h1>
-       <div class="flex w-full flex-col items-center">
-         <div class="flex w-full flex-col gap-2">
-           <label for="new-user-input">{{ $t('userSelect.newUser') }}:</label>
