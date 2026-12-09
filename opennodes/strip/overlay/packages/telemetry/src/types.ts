@@ -20,6 +20,7 @@ export type PromptEditorSurfaceVariant = "control" | "panel"
 export type SettingChangedMetadata = { setting_id?: any; previous_value?: any; new_value?: any; [key: string]: any }
 export type TelemetryDispatcher = any
 export type TemplateLibraryMetadata = { source?: any; [key: string]: any }
+export type TemplateMetadata = { workflow_name?: any; template_source?: any; template_category?: any; template_tags?: any; template_models?: any; template_use_case?: any; template_license?: any; template_catalog_source?: any; template_catalog_version?: any; [key: string]: any }
 export type WorkflowExecutionContext = { workflow_type?: any; view_mode?: any; execution_scope?: any; total_node_count?: any; executable_node_count?: any; custom_node_count?: any; api_node_count?: any; subgraph_count?: any; [key: string]: any }
 export type WorkflowExecutionFailureReason = "prompt_build_failed" | "submission_rejected" | "submission_failed" | "execution_failed" | "execution_interrupted"
 export type WorkflowExecutionIntent = { trigger_source?: any; [key: string]: any }

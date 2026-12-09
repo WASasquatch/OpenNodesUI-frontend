@@ -790,7 +790,7 @@
     "Duplicate": "Duplicate",
     "Paste": "Paste",
     "Node Info": "Node Info",
-    "Adjust Size": "Adjust Size",
+    "Fit Height": "Fit Height",
     "Minimize Node": "Minimize Node",
     "Expand Node": "Expand Node",
     "Shape": "Shape",
@@ -1294,6 +1294,12 @@
     "removeFromBookmarks": "Remove from Bookmarks"
   },
   "templateWorkflows": {
+    "catalogNotice": {
+      "bundled": "Can't reach the template catalog. Showing the templates that came with OpenNodes UI.",
+      "cache": "Can't reach the template catalog. Showing templates from {date}.",
+      "cacheUndated": "Can't reach the template catalog. Showing previously saved templates.",
+      "retry": "Retry"
+    },
     "preparingMedia": "Preparing example media...",
     "title": "Get Started with a Template",
     "loadingMore": "Loading more templates...",
@@ -3448,7 +3454,13 @@
     }
   },
   "projects": {
-    "newProject": "Project",
+    "newProject": "New project",
+    "assetsVisibilityNotice": "Admins can see uploaded and generated files in this project.",
+    "assetOpenError": "Couldn't open this item",
+    "notFound": {
+      "itemTitle": "Item not found",
+      "itemMessage": "This item may have been deleted or isn't available to you."
+    },
     "create": {
       "title": "Create project",
       "submit": "Create project",
@@ -3506,7 +3518,8 @@
       "searchPlaceholder": "Search projects",
       "noResults": "No projects match “{query}”.",
       "escHint": "ESC",
-      "disabledReason": "Switching project…"
+      "disabledReason": "Switching project…",
+      "manageProject": "Manage project"
     },
     "copy": {
       "menuItem": "Copy to project…",

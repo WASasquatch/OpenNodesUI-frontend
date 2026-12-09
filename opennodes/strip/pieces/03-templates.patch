@@ -43,18 +43,18 @@ index 4072b79a2a..728c5d033b 100644
  })
  const sortSelection = defineModel<TemplateSortMode>('sortSelection', {
 diff --git a/src/platform/workflow/templates/composables/useCatalogTemplateSource.ts b/src/platform/workflow/templates/composables/useCatalogTemplateSource.ts
-index df7d18ae25..a4e1b73001 100644
+index 18cf917f6b..e65d730979 100644
 --- a/src/platform/workflow/templates/composables/useCatalogTemplateSource.ts
 +++ b/src/platform/workflow/templates/composables/useCatalogTemplateSource.ts
-@@ -9,7 +9,6 @@ import {
-   fetchCatalogTemplatePage
+@@ -10,7 +10,6 @@ import {
+   serverHasTemplateCatalog
  } from '@/platform/workflow/templates/repositories/catalogTemplateSource'
  
 -const CATALOG_TEMPLATES_FLAG = 'catalog_templates_enabled'
  const RETRY_DELAYS_MS = [5_000, 15_000, 60_000, 120_000, 120_000]
  const MAX_RETRIES_PER_SESSION = 5
  const RETRY_TIMEOUT_MS = 30_000
-@@ -79,20 +78,7 @@ async function retryCatalog(): Promise<void> {
+@@ -81,20 +80,7 @@ async function retryCatalog(): Promise<void> {
  /** Follows the PostHog flag on Cloud. Start it before PostHog's first flag delivery. */
  export async function watchCatalogTemplatesFlag(): Promise<void> {
    if (!isCloud) return
@@ -77,10 +77,10 @@ index df7d18ae25..a4e1b73001 100644
  
  /** The template source for this page session: the first read fixes it, and an unknown flag means static. A catalog session that falls back retries the catalog and returns to it at the next safe point. */
 diff --git a/src/platform/workflow/templates/repositories/workflowTemplatesStore.ts b/src/platform/workflow/templates/repositories/workflowTemplatesStore.ts
-index 99a25c2ca3..0e1e7b0913 100644
+index 1f44122e4f..7cb4c6bc6a 100644
 --- a/src/platform/workflow/templates/repositories/workflowTemplatesStore.ts
 +++ b/src/platform/workflow/templates/repositories/workflowTemplatesStore.ts
-@@ -371,6 +371,7 @@ export const useWorkflowTemplatesStore = defineStore(
+@@ -418,6 +418,7 @@ export const useWorkflowTemplatesStore = defineStore(
        // Process core templates
        coreTemplates.value.forEach((category) => {
          category.templates.forEach((template) => {
@@ -88,7 +88,7 @@ index 99a25c2ca3..0e1e7b0913 100644
            const enhancedTemplate: EnhancedTemplate = {
              ...template,
              sourceModule: category.moduleName,
-@@ -542,13 +543,6 @@ export const useWorkflowTemplatesStore = defineStore(
+@@ -589,13 +590,6 @@ export const useWorkflowTemplatesStore = defineStore(
          }
        })
  

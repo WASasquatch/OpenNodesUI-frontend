@@ -4,9 +4,10 @@ import { shallowRef } from 'vue'
 
 import { isCloud } from '@/platform/distribution/types'
 import {
-  CATALOG_TEMPLATES_USAGE_SOURCE,
+  catalogTemplatesUsageSource,
   catalogTemplatesEndpoint,
-  fetchCatalogTemplatePage
+  fetchCatalogTemplatePage,
+  serverHasTemplateCatalog
 } from '@/platform/workflow/templates/repositories/catalogTemplateSource'
 
 const RETRY_DELAYS_MS = [5_000, 15_000, 60_000, 120_000, 120_000]
@@ -27,6 +28,7 @@ let sessionSource: TemplateSource | undefined
 let startedOnCatalog = false
 let catalogAnswered = false
 let retriesSent = 0
+let catalogAttempt = 0
 let retryTimer: ReturnType<typeof setTimeout> | undefined
 let retryDueAt = 0
 const sourceChanges = shallowRef(0)
@@ -86,7 +88,9 @@ export function useCatalogTemplateSource() {
   function source(): TemplateSource {
     void sourceChanges.value
     if (sessionSource) return sessionSource
-    sessionSource = isCloud && flagEnabled ? 'catalog' : 'static'
+    const usesCatalog = isCloud ? flagEnabled : serverHasTemplateCatalog()
+    if (usesCatalog === undefined) return 'static'
+    sessionSource = usesCatalog ? 'catalog' : 'static'
     startedOnCatalog = sessionSource === 'catalog'
     if (startedOnCatalog) useTelemetry()?.trackCatalogTemplatesSessionStarted()
     return sessionSource
@@ -114,16 +118,25 @@ export function useCatalogTemplateSource() {
     if (!startedOnCatalog || !catalogAnswered) return false
     catalogAnswered = false
     sessionSource = 'catalog'
+    catalogAttempt += 1
     sourceChanges.value += 1
     useTelemetry()?.trackCatalogTemplatesRecovered()
     return true
+  }
+
+  function retryCatalog(): void {
+    sessionSource = startedOnCatalog ? 'catalog' : undefined
+    catalogAttempt += 1
+    sourceChanges.value += 1
   }
 
   return {
     source,
     fallBackToStatic,
     resumeCatalog,
+    retryCatalog,
+    attempt: () => catalogAttempt,
     endpointUrl: catalogTemplatesEndpoint(),
-    usageSource: CATALOG_TEMPLATES_USAGE_SOURCE
+    usageSource: catalogTemplatesUsageSource()
   }
 }
