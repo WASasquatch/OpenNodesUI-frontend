@@ -714,6 +714,43 @@ for (const rel of [...seam.keys()].sort()) {
     `${rel} | ${[...entry.values].sort().join(', ')}${entry.all ? ' (all)' : ''} | ${entry.files.size} importers: ${[...entry.files].sort().slice(0, 4).join(' ')}`
   )
 }
+const mockImports = new Set()
+for (const rel of tests) {
+  if (isDropped(rel)) continue
+  for (const match of fs.readFileSync(abs(rel), 'utf8').matchAll(/['"]([^'"]*__mocks__[^'"]*)['"]/g)) {
+    const target = resolveSpecifier(match[1], rel)
+    if (target) mockImports.add(target)
+  }
+}
+let mocks = 0
+for (const rel of [...seam.keys()].sort()) {
+  if (rel.endsWith('.vue') || Object.keys(manifest.values?.[rel] ?? {}).length) continue
+  const target = path.join(OUT, rel)
+  if (!fs.existsSync(target)) continue
+  const mockRel = `${path.posix.dirname(rel)}/__mocks__/${path.posix.basename(rel)}`
+  if (!isFile(mockRel) || mockImports.has(mockRel)) continue
+  const stub = fs.readFileSync(target, 'utf8')
+  const names = [...stub.matchAll(/^export (?:const|let|function|async function|class) (\w+)/gm)].map((match) => match[1])
+  const hasDefault = /^export default /m.test(stub)
+  if (!names.length && !hasDefault) continue
+  const specifier = `../${path.posix.basename(rel).replace(/\.[^.]+$/, '')}`
+  const lines = [
+    "import { vi } from 'vitest'",
+    '',
+    `const standIn = await vi.importActual<typeof import('${specifier}')>('${specifier}')`,
+    '',
+    'const wrap = <T>(value: T): T =>',
+    '  typeof value === \'function\' ? (vi.fn(value as (...args: any[]) => any) as T) : value',
+    '',
+    ...names.map((name) => `export const ${name} = wrap(standIn.${name})`),
+    ...(hasDefault ? ['export default wrap(standIn.default)'] : []),
+    ''
+  ]
+  fs.mkdirSync(path.join(OUT, path.posix.dirname(mockRel)), { recursive: true })
+  fs.writeFileSync(path.join(OUT, mockRel), lines.join('\n'))
+  mocks++
+}
+
 for (const pkg of packages.values()) {
   if (!DROPPED.includes(pkg.dir)) continue
   if (![...seam.keys()].some((rel) => rel.startsWith(pkg.dir + '/'))) continue
@@ -737,4 +774,4 @@ fs.writeFileSync(
   path.join(HERE, 'seam.txt'),
   [...report, '', 'Review:', ...review.sort(), ''].join('\n')
 )
-console.log(`stubs ${report.length}  review ${review.length}  kept files ${kept.filter((rel) => !isDropped(rel)).length}`)
+console.log(`stubs ${report.length}  mocks ${mocks}  review ${review.length}  kept files ${kept.filter((rel) => !isDropped(rel)).length}`)

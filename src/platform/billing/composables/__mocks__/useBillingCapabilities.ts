@@ -1,7 +1,8 @@
 import { vi } from 'vitest'
 
-const standIn = await vi.importActual<
-  typeof import('@/platform/billing/composables/useBillingCapabilities')
->('@/platform/billing/composables/useBillingCapabilities')
+const standIn = await vi.importActual<typeof import('../useBillingCapabilities')>('../useBillingCapabilities')
 
-export const useBillingCapabilities = vi.fn(standIn.useBillingCapabilities)
+const wrap = <T>(value: T): T =>
+  typeof value === 'function' ? (vi.fn(value as (...args: any[]) => any) as T) : value
+
+export const useBillingCapabilities = wrap(standIn.useBillingCapabilities)
