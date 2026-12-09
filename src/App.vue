@@ -38,6 +38,7 @@ import {
   isAppChunkLoadFailure,
   parsePreloadError
 } from '@/utils/preloadErrorUtil'
+import { useProjectSelectionEffects } from '@/platform/workspace/projects/useProjectSelectionEffects'
 
 provide(AskAgentPortKey, createAskAgentPort())
 const workspaceStore = useWorkspaceStore()
@@ -46,6 +47,7 @@ useApp().extensionManager = Object.assign(workspaceStore, {
 })
 
 useAgentExtensionNotices()
+if (isCloud) useProjectSelectionEffects()
 const isLoading = computed<boolean>(() => workspaceStore.spinner)
 
 watch(
